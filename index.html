@@ -99,9 +99,46 @@
 
     /* 3. Halaman Awal (#screen-home) */
     #screen-home {
+      display: none;
+      flex-direction: column;
       justify-content: space-between;
+      align-items: center;
+      min-height: 100dvh;
+      width: 100%;
       background: linear-gradient(180deg, #56c2ff 0%, #9ce0ff 55%, #e8f8ff 100%);
       overflow: hidden;
+      position: relative;
+    }
+
+    #screen-home.active {
+      display: flex;
+    }
+
+    .home-hero {
+      flex: 1;
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 68px 20px 12px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .school-svg {
+      width: 100%;
+      max-width: 800px;
+      height: auto;
+      max-height: 44vh;
+      display: block;
+      margin: 0 auto;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 5;
     }
 
     .home-hero {
@@ -159,14 +196,237 @@
     }
 
     @keyframes waveFlag {
-      0%, 100% { transform: skewY(0deg); }
-      50% { transform: skewY(-5deg); }
+      0%, 100% { transform: skewY(0deg) scaleX(1); }
+      25% { transform: skewY(-6deg) scaleX(0.97); }
+      50% { transform: skewY(2deg) scaleX(0.94); }
+      75% { transform: skewY(-4deg) scaleX(0.98); }
     }
 
     .flag-wave {
+      transform-box: fill-box;
       transform-origin: left center;
-      animation: waveFlag 2s infinite ease-in-out;
+      animation: waveFlag 1.8s infinite ease-in-out;
     }
+
+    /* Animasi Latar Belakang Halaman Awal (Non-Interaktif) */
+    .home-bg-anim {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Awan Bergerak Pelan */
+    @keyframes cloudDrift {
+      from { transform: translateX(-220px); }
+      to { transform: translateX(calc(100vw + 220px)); }
+    }
+
+    .cloud {
+      position: absolute;
+      opacity: 0.78;
+      animation: cloudDrift linear infinite;
+    }
+    .cloud-1 { top: 8%; width: 140px; animation-duration: 38s; animation-delay: -6s; }
+    .cloud-2 { top: 18%; width: 110px; opacity: 0.65; animation-duration: 48s; animation-delay: -24s; }
+    .cloud-3 { top: 28%; width: 92px; opacity: 0.52; animation-duration: 56s; animation-delay: -14s; }
+
+    /* Burung Terbang & Mengepakkan Sayap */
+    @keyframes birdFlyAcross {
+      from { transform: translateX(-110px) translateY(0px); }
+      20% { transform: translateX(20vw) translateY(-14px); }
+      45% { transform: translateX(46vw) translateY(6px); }
+      72% { transform: translateX(74vw) translateY(-12px); }
+      to { transform: translateX(calc(100vw + 110px)) translateY(-2px); }
+    }
+
+    @keyframes birdBodyBob {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-4px) rotate(3deg); }
+    }
+
+    @keyframes wingFrontFlap {
+      0%, 100% { transform: rotate(-36deg) scaleY(1); }
+      48% { transform: rotate(32deg) scaleY(0.88); }
+    }
+
+    @keyframes wingBackFlap {
+      0%, 100% { transform: rotate(-44deg) scaleY(0.92); }
+      52% { transform: rotate(22deg) scaleY(0.82); }
+    }
+
+    .bird {
+      position: absolute;
+      animation: birdFlyAcross linear infinite;
+    }
+    .bird svg {
+      display: block;
+      overflow: visible;
+      animation: birdBodyBob 0.72s infinite ease-in-out;
+    }
+    .bird .wing-front {
+      transform-origin: 24px 16px;
+      animation: wingFrontFlap 0.72s infinite ease-in-out;
+    }
+    .bird .wing-back {
+      transform-origin: 25px 15px;
+      animation: wingBackFlap 0.72s infinite ease-in-out;
+    }
+    .bird-1 { top: 13%; width: 52px; animation-duration: 19s; animation-delay: -2s; }
+    .bird-2 { top: 21%; width: 38px; opacity: 0.9; animation-duration: 24s; animation-delay: -11s; }
+    .bird-2 svg, .bird-2 .wing-front, .bird-2 .wing-back { animation-duration: 0.62s; }
+    .bird-3 { top: 9%; width: 44px; opacity: 0.85; animation-duration: 28s; animation-delay: -19s; }
+    .bird-3 svg, .bird-3 .wing-front, .bird-3 .wing-back { animation-duration: 0.82s; }
+
+    /* Animasi Berjalan 4 Siswa (Kiri, Kanan, dan ke Belakang dengan Efek Perspektif Scale) */
+    @keyframes walkStudent1 {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      25% { transform: translate(38px, -12px) scale(0.92); }
+      50% { transform: translate(76px, -4px) scale(0.97); }
+      75% { transform: translate(28px, -16px) scale(0.89); }
+    }
+    @keyframes walkStudent2 {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      25% { transform: translate(-28px, -15px) scale(0.90); }
+      50% { transform: translate(26px, -8px) scale(0.95); }
+      75% { transform: translate(12px, -18px) scale(0.88); }
+    }
+    @keyframes walkStudent3 {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      25% { transform: translate(-34px, -14px) scale(0.91); }
+      50% { transform: translate(-10px, -22px) scale(0.86); }
+      75% { transform: translate(18px, -10px) scale(0.94); }
+    }
+    @keyframes walkStudent4 {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      25% { transform: translate(-24px, -12px) scale(0.92); }
+      50% { transform: translate(14px, -18px) scale(0.88); }
+      75% { transform: translate(-12px, -6px) scale(0.96); }
+    }
+
+    .student-walk-1 {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: walkStudent1 10s infinite ease-in-out;
+    }
+    .student-walk-2 {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: walkStudent2 11.5s infinite ease-in-out;
+    }
+    .student-walk-3 {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: walkStudent3 12.5s infinite ease-in-out;
+    }
+    .student-walk-4 {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: walkStudent4 9.5s infinite ease-in-out;
+    }
+
+    /* Animasi Siswa SD Negeri di Halaman Sekolah */
+    @keyframes sweepMotion {
+      0%, 100% { transform: rotate(-10deg); }
+      50% { transform: rotate(12deg); }
+    }
+    @keyframes dustPuff {
+      0% { transform: translate(0, 0) scale(0.5); opacity: 0; }
+      30% { opacity: 0.65; }
+      100% { transform: translate(18px, -10px) scale(1.35); opacity: 0; }
+    }
+    @keyframes dustpanBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(2.5px) rotate(-2deg); }
+    }
+    @keyframes walkerBounce {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.5px); }
+    }
+    @keyframes legStepA {
+      0%, 100% { transform: rotate(-8deg); }
+      50% { transform: rotate(8deg); }
+    }
+    @keyframes legStepB {
+      0%, 100% { transform: rotate(8deg); }
+      50% { transform: rotate(-8deg); }
+    }
+    @keyframes girlBreathe {
+      0%, 100% { transform: scale(1.12) translateY(0px); }
+      50% { transform: scale(1.12) translateY(-1.8px); }
+    }
+    @keyframes girlBlink {
+      0%, 92%, 96%, 100% { transform: scaleY(1); }
+      94% { transform: scaleY(0.1); }
+    }
+    @keyframes waveHand {
+      0%, 100% { transform: rotate(-12deg); }
+      50% { transform: rotate(18deg); }
+    }
+
+    .anim-sweep-arm {
+      transform-origin: 36px 24px;
+      animation: sweepMotion 1.15s infinite ease-in-out;
+    }
+    .anim-dust-1 { animation: dustPuff 1.15s infinite ease-out; }
+    .anim-dust-2 { animation: dustPuff 1.15s infinite ease-out 0.35s; }
+    .anim-dustpan {
+      transform-origin: 23px 62px;
+      animation: dustpanBob 2.2s infinite ease-in-out;
+    }
+    .anim-walker {
+      animation: walkerBounce 0.9s infinite ease-in-out;
+    }
+    .anim-leg-a {
+      transform-origin: 17px 48px;
+      animation: legStepA 0.9s infinite ease-in-out;
+    }
+    .anim-leg-b {
+      transform-origin: 29px 48px;
+      animation: legStepB 0.9s infinite ease-in-out;
+    }
+    .anim-girl {
+      transform-origin: 554px 266px;
+      animation: girlBreathe 3s infinite ease-in-out;
+    }
+    .anim-eye {
+      transform-origin: center 10px;
+      animation: girlBlink 4.2s infinite ease-in-out;
+    }
+    .anim-wave-hand {
+      transform-origin: 37px 26px;
+      animation: waveHand 1.1s infinite ease-in-out;
+    }
+
+    /* Daun Kering Jatuh Bergoyang & Berputar */
+    @keyframes leafFall {
+      0% {
+        transform: translate3d(0, -40px, 0) rotate(0deg);
+        opacity: 0;
+      }
+      10% { opacity: 0.92; }
+      30% { transform: translate3d(26px, 28vh, 0) rotate(110deg); }
+      55% { transform: translate3d(-22px, 56vh, 0) rotate(220deg); }
+      80% { transform: translate3d(20px, 82vh, 0) rotate(310deg); opacity: 0.85; }
+      100% {
+        transform: translate3d(-12px, 108vh, 0) rotate(400deg);
+        opacity: 0;
+      }
+    }
+
+    .leaf {
+      position: absolute;
+      top: 0;
+      animation: leafFall ease-in-out infinite;
+    }
+    .leaf-1 { left: 8%; width: 18px; color: #f59e0b; animation-duration: 11s; animation-delay: 0s; }
+    .leaf-2 { left: 22%; width: 14px; color: #d97706; animation-duration: 14s; animation-delay: -4s; }
+    .leaf-3 { left: 38%; width: 20px; color: #b45309; animation-duration: 12.5s; animation-delay: -8s; }
+    .leaf-4 { left: 54%; width: 16px; color: #eab308; animation-duration: 15s; animation-delay: -2s; }
+    .leaf-5 { left: 68%; width: 19px; color: #ea580c; animation-duration: 13s; animation-delay: -6s; }
+    .leaf-6 { left: 82%; width: 15px; color: #ca8a04; animation-duration: 16s; animation-delay: -10s; }
+    .leaf-7 { left: 92%; width: 17px; color: #b45309; animation-duration: 11.8s; animation-delay: -5s; }
 
     /* 4. Latar Menu & Batik Halus */
     .bg-menu-batik {
@@ -238,17 +498,16 @@
   <header class="top-bar" aria-label="Kontrol Media">
     <button type="button" id="btnMusic" class="ctrl-btn" onclick="toggleMusic()" title="Musik Latar ON/OFF">
       <span id="musicIcon">🎵</span>
-      <span class="hidden sm:inline" id="musicText">Musik: OFF</span>
+      <span id="musicText" class="hidden sm:inline">Musik: OFF</span>
     </button>
-    <button type="button" id="btnSfx" class="ctrl-btn is-on" onclick="toggleSfx()" title="Suara Klik ON/OFF">
+    <button type="button" id="btnSfx" class="ctrl-btn is-on" onclick="toggleSfx()" title="Efek Suara ON/OFF">
       <span id="sfxIcon">🔊</span>
-      <span class="hidden sm:inline" id="sfxText">SFX: ON</span>
+      <span id="sfxText" class="hidden sm:inline">SFX: ON</span>
     </button>
-    <button type="button" id="btnFs" class="ctrl-btn" onclick="toggleFullscreen()" title="Layar Penuh">
-      <span id="fsIcon">⛶</span>
-      <span class="hidden sm:inline" id="fsText">Layar Penuh</span>
+    <button type="button" class="ctrl-btn" onclick="toggleFullscreen()" title="Layar Penuh">
+      <span>⛶</span>
     </button>
-    <button type="button" id="btnAdmin" class="ctrl-btn" onclick="openAdminModal()" title="Login Admin">
+    <button type="button" class="ctrl-btn" onclick="openAdminModal()" title="Login Admin">
       <span>🔒</span>
       <span class="hidden sm:inline">Admin</span>
     </button>
@@ -256,6 +515,62 @@
 
   <!-- ==================== SCREEN 1: HALAMAN AWAL ==================== -->
   <main id="screen-home" class="screen active">
+    <!-- Lapisan Animasi Latar Belakang (Awan, Burung, Daun Kering) -->
+    <div class="home-bg-anim" aria-hidden="true">
+      <!-- 3 Awan Bergerak Pelan -->
+      <svg class="cloud cloud-1" viewBox="0 0 160 60" fill="#ffffff">
+        <path d="M25 50 H130 Q148 50 148 34 Q148 20 132 18 Q126 4 108 6 Q94 -2 78 10 Q60 6 48 22 Q20 22 20 38 Q20 50 25 50 Z" />
+      </svg>
+      <svg class="cloud cloud-2" viewBox="0 0 160 60" fill="#ffffff">
+        <path d="M25 50 H130 Q148 50 148 34 Q148 20 132 18 Q126 4 108 6 Q94 -2 78 10 Q60 6 48 22 Q20 22 20 38 Q20 50 25 50 Z" />
+      </svg>
+      <svg class="cloud cloud-3" viewBox="0 0 160 60" fill="#ffffff">
+        <path d="M25 50 H130 Q148 50 148 34 Q148 20 132 18 Q126 4 108 6 Q94 -2 78 10 Q60 6 48 22 Q20 22 20 38 Q20 50 25 50 Z" />
+      </svg>
+
+      <!-- 3 Burung Terbang Realistis (Tubuh, Kepala, Paruh, Ekor & Sayap Berlapis) -->
+      <div class="bird bird-1">
+        <svg viewBox="0 0 60 32" fill="none">
+          <path class="wing-back" d="M25 15 Q19 4 9 6 Q15 11 21 15 Z" fill="#334155" />
+          <path d="M12 18 L2 14 L5 19 L3 23 L13 20 Z" fill="#1e293b" />
+          <path d="M11 19 Q24 12 39 16 Q44 17 47 19 Q42 22 31 23 Q20 24 11 19 Z" fill="#1e3a5f" />
+          <path d="M16 20 Q28 22 40 20 Q32 23 20 22 Z" fill="#64748b" />
+          <circle cx="43" cy="17" r="4.2" fill="#1e293b" />
+          <polygon points="46.5,16 53,18 46.5,19.5" fill="#f59e0b" />
+          <path class="wing-front" d="M26 16 Q18 3 4 5 Q11 12 20 17 Z" fill="#0f172a" />
+        </svg>
+      </div>
+      <div class="bird bird-2">
+        <svg viewBox="0 0 60 32" fill="none">
+          <path class="wing-back" d="M25 15 Q19 4 9 6 Q15 11 21 15 Z" fill="#475569" />
+          <path d="M12 18 L2 14 L5 19 L3 23 L13 20 Z" fill="#334155" />
+          <path d="M11 19 Q24 12 39 16 Q44 17 47 19 Q42 22 31 23 Q20 24 11 19 Z" fill="#0c4a6e" />
+          <circle cx="43" cy="17" r="4" fill="#0c4a6e" />
+          <polygon points="46.5,16 52,18 46.5,19.5" fill="#f59e0b" />
+          <path class="wing-front" d="M26 16 Q18 3 4 5 Q11 12 20 17 Z" fill="#1e293b" />
+        </svg>
+      </div>
+      <div class="bird bird-3">
+        <svg viewBox="0 0 60 32" fill="none">
+          <path class="wing-back" d="M25 15 Q19 4 9 6 Q15 11 21 15 Z" fill="#3b82f6" />
+          <path d="M12 18 L2 14 L5 19 L3 23 L13 20 Z" fill="#1e40af" />
+          <path d="M11 19 Q24 12 39 16 Q44 17 47 19 Q42 22 31 23 Q20 24 11 19 Z" fill="#1e3a8a" />
+          <circle cx="43" cy="17" r="4" fill="#1e3a8a" />
+          <polygon points="46.5,16 52,18 46.5,19.5" fill="#fbbf24" />
+          <path class="wing-front" d="M26 16 Q18 3 4 5 Q11 12 20 17 Z" fill="#172554" />
+        </svg>
+      </div>
+
+      <!-- 7 Daun Kering Jatuh -->
+      <svg class="leaf leaf-1" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C7 7 4 12 4 16a8 8 0 0 0 16 0c0-4-3-9-8-14z"/></svg>
+      <svg class="leaf leaf-2" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C7 7 4 12 4 16a8 8 0 0 0 16 0c0-4-3-9-8-14z"/></svg>
+      <svg class="leaf leaf-3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C7 7 4 12 4 16a8 8 0 0 0 16 0c0-4-3-9-8-14z"/></svg>
+      <svg class="leaf leaf-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C7 7 4 12 4 16a8 8 0 0 0 16 0c0-4-3-9-8-14z"/></svg>
+      <svg class="leaf leaf-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C7 7 4 12 4 16a8 8 0 0 0 16 0c0-4-3-9-8-14z"/></svg>
+      <svg class="leaf leaf-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C7 7 4 12 4 16a8 8 0 0 0 16 0c0-4-3-9-8-14z"/></svg>
+      <svg class="leaf leaf-7" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C7 7 4 12 4 16a8 8 0 0 0 16 0c0-4-3-9-8-14z"/></svg>
+    </div>
+
     <!-- Bagian Atas / Tengah: Judul & Tombol START -->
     <div class="home-hero">
       <!-- Badge Judul -->
@@ -332,10 +647,12 @@
       <rect x="486" y="206" width="24" height="12" rx="2" fill="#64748b" />
       <rect x="496" y="34" width="4.5" height="174" fill="#f8fafc" stroke="#475569" stroke-width="1" />
       <circle cx="498.2" cy="32" r="4.5" fill="#fbbf24" />
-      <g class="flag-wave" transform="translate(500.5, 36)">
-        <rect x="0" y="0" width="66" height="20" fill="#ef4444" />
-        <rect x="0" y="20" width="66" height="20" fill="#ffffff" />
-        <rect x="0" y="0" width="66" height="40" stroke="#cbd5e1" stroke-width="1" fill="none" />
+      <g transform="translate(500.5, 36)">
+        <g class="flag-wave">
+          <rect x="0" y="0" width="66" height="20" fill="#ef4444" />
+          <rect x="0" y="20" width="66" height="20" fill="#ffffff" />
+          <rect x="0" y="0" width="66" height="40" stroke="#cbd5e1" stroke-width="1" fill="none" />
+        </g>
       </g>
 
       <!-- Semak Hijau Kiri & Kanan -->
@@ -348,84 +665,129 @@
       <circle cx="52" cy="222" r="4" fill="#fde047" />
       <circle cx="752" cy="220" r="4" fill="#fb7185" />
 
-      <!-- Siswa 1: Menyapu (Kiri) -->
-      <g transform="translate(120, 198)">
-        <rect x="18" y="48" width="8" height="20" rx="3" fill="#fed7aa" />
-        <rect x="30" y="48" width="8" height="20" rx="3" fill="#fed7aa" />
-        <rect x="16" y="65" width="12" height="6" rx="2" fill="#1e293b" />
-        <rect x="28" y="65" width="12" height="6" rx="2" fill="#1e293b" />
-        <rect x="15" y="36" width="26" height="16" rx="3" fill="#dc2626" />
-        <rect x="14" y="18" width="28" height="22" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
-        <circle cx="28" cy="9" r="11.5" fill="#fed7aa" />
-        <path d="M16 8 Q28 -6 40 8 Z" fill="#1e293b" />
-        <circle cx="24" cy="10" r="1.5" fill="#1e293b" />
-        <circle cx="32" cy="10" r="1.5" fill="#1e293b" />
-        <path d="M24 14 Q28 17 32 14" stroke="#9a3412" stroke-width="1.4" fill="none" stroke-linecap="round" />
-        <!-- Sapu -->
-        <line x1="38" y1="24" x2="58" y2="66" stroke="#b45309" stroke-width="3.5" stroke-linecap="round" />
-        <polygon points="52,64 66,60 70,74 50,76" fill="#f59e0b" stroke="#92400e" stroke-width="1.2" />
+      <!-- ==================== 4 SISWA LENGKAP (2 KIRI & 2 KANAN) ==================== -->
+
+      <!-- Siswa 1 (KIRI): Laki-laki Menyapu (Jalan Kiri-Kanan & ke Belakang) -->
+      <g transform="translate(115, 198)">
+        <g class="student-walk-1">
+          <g class="anim-walker">
+            <g class="anim-leg-a">
+              <rect x="18" y="48" width="8" height="20" rx="3" fill="#fed7aa" />
+              <rect x="16" y="65" width="12" height="6" rx="2" fill="#1e293b" />
+            </g>
+            <g class="anim-leg-b">
+              <rect x="30" y="48" width="8" height="20" rx="3" fill="#fed7aa" />
+              <rect x="28" y="65" width="12" height="6" rx="2" fill="#1e293b" />
+            </g>
+            <rect x="15" y="36" width="26" height="16" rx="3" fill="#dc2626" />
+            <rect x="14" y="18" width="28" height="22" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+            <circle cx="28" cy="9" r="11.5" fill="#fed7aa" />
+            <path d="M16 8 Q28 -6 40 8 Z" fill="#1e293b" />
+            <circle cx="24" cy="10" r="1.5" fill="#1e293b" />
+            <circle cx="32" cy="10" r="1.5" fill="#1e293b" />
+            <path d="M24 14 Q28 17 32 14" stroke="#9a3412" stroke-width="1.4" fill="none" stroke-linecap="round" />
+            <g class="anim-sweep-arm">
+              <line x1="36" y1="24" x2="46" y2="38" stroke="#fed7aa" stroke-width="5" stroke-linecap="round" />
+              <line x1="38" y1="24" x2="58" y2="66" stroke="#b45309" stroke-width="3.5" stroke-linecap="round" />
+              <polygon points="52,64 66,60 70,74 50,76" fill="#f59e0b" stroke="#92400e" stroke-width="1.2" />
+            </g>
+            <circle class="anim-dust-1" cx="62" cy="70" r="3" fill="#fef3c7" />
+            <circle class="anim-dust-2" cx="56" cy="72" r="2.2" fill="#e2e8f0" />
+          </g>
+        </g>
       </g>
 
-      <!-- Siswa 2: Memegang Pengki (Kiri Tengah) -->
-      <g transform="translate(208, 206)">
-        <rect x="14" y="44" width="7" height="18" rx="3" fill="#fed7aa" />
-        <rect x="25" y="44" width="7" height="18" rx="3" fill="#fed7aa" />
-        <rect x="12" y="59" width="11" height="6" rx="2" fill="#1e293b" />
-        <rect x="23" y="59" width="11" height="6" rx="2" fill="#1e293b" />
-        <polygon points="11,34 35,34 39,50 7,50" fill="#dc2626" />
-        <rect x="11" y="16" width="24" height="20" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
-        <circle cx="8" cy="7" r="4" fill="#1e293b" />
-        <circle cx="38" cy="7" r="4" fill="#1e293b" />
-        <circle cx="23" cy="8" r="10.5" fill="#fed7aa" />
-        <path d="M12 7 Q23 -5 34 7 Z" fill="#1e293b" />
-        <circle cx="19" cy="9" r="1.4" fill="#1e293b" />
-        <circle cx="27" cy="9" r="1.4" fill="#1e293b" />
-        <path d="M19 13 Q23 16 27 13" stroke="#9a3412" stroke-width="1.3" fill="none" stroke-linecap="round" />
-        <!-- Pengki -->
-        <line x1="11" y1="26" x2="-4" y2="60" stroke="#0284c7" stroke-width="3" stroke-linecap="round" />
-        <polygon points="-14,58 4,58 1,68 -11,68" fill="#38bdf8" stroke="#0369a1" stroke-width="1.2" />
+      <!-- Siswa 2 (KIRI): Perempuan Membawa Pengki (Jalan Kanan-Kiri & ke Belakang) -->
+      <g transform="translate(200, 206)">
+        <g class="student-walk-2">
+          <g class="anim-walker">
+            <g class="anim-dustpan">
+              <g class="anim-leg-b">
+                <rect x="14" y="44" width="7" height="18" rx="3" fill="#fed7aa" />
+                <rect x="12" y="59" width="11" height="6" rx="2" fill="#1e293b" />
+              </g>
+              <g class="anim-leg-a">
+                <rect x="25" y="44" width="7" height="18" rx="3" fill="#fed7aa" />
+                <rect x="23" y="59" width="11" height="6" rx="2" fill="#1e293b" />
+              </g>
+              <polygon points="11,34 35,34 39,50 7,50" fill="#dc2626" />
+              <rect x="11" y="16" width="24" height="20" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+              <circle cx="8" cy="7" r="4" fill="#1e293b" />
+              <circle cx="38" cy="7" r="4" fill="#1e293b" />
+              <circle cx="23" cy="8" r="10.5" fill="#fed7aa" />
+              <path d="M12 7 Q23 -5 34 7 Z" fill="#1e293b" />
+              <circle cx="19" cy="9" r="1.4" fill="#1e293b" />
+              <circle cx="27" cy="9" r="1.4" fill="#1e293b" />
+              <path d="M19 13 Q23 16 27 13" stroke="#9a3412" stroke-width="1.3" fill="none" stroke-linecap="round" />
+              <line x1="11" y1="26" x2="-4" y2="60" stroke="#0284c7" stroke-width="3" stroke-linecap="round" />
+              <polygon points="-14,58 4,58 1,68 -11,68" fill="#38bdf8" stroke="#0369a1" stroke-width="1.2" />
+            </g>
+          </g>
+        </g>
       </g>
 
-      <!-- Siswi 3: Tersenyum Ceria di Depan (Kanan Tengah) -->
-      <g transform="translate(530, 190) scale(1.12)">
-        <rect x="14" y="48" width="8" height="20" rx="3" fill="#fed7aa" />
-        <rect x="26" y="48" width="8" height="20" rx="3" fill="#fed7aa" />
-        <rect x="12" y="65" width="12" height="6" rx="2" fill="#1e293b" />
-        <rect x="24" y="65" width="12" height="6" rx="2" fill="#1e293b" />
-        <polygon points="10,36 38,36 43,54 5,54" fill="#dc2626" />
-        <rect x="11" y="17" width="26" height="22" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
-        <rect x="14" y="17" width="4" height="16" rx="1.5" fill="#2563eb" />
-        <rect x="30" y="17" width="4" height="16" rx="1.5" fill="#2563eb" />
-        <circle cx="5" cy="8" r="5" fill="#1e293b" />
-        <circle cx="43" cy="8" r="5" fill="#1e293b" />
-        <circle cx="24" cy="9" r="12" fill="#fed7aa" />
-        <path d="M12 8 Q24 -7 36 8 Z" fill="#1e293b" />
-        <circle cx="20" cy="10" r="1.6" fill="#1e293b" />
-        <circle cx="28" cy="10" r="1.6" fill="#1e293b" />
-        <circle cx="16.5" cy="13" r="2" fill="#fb7185" opacity="0.45" />
-        <circle cx="31.5" cy="13" r="2" fill="#fb7185" opacity="0.45" />
-        <path d="M19.5 14 Q24 18 28.5 14" stroke="#9a3412" stroke-width="1.5" fill="none" stroke-linecap="round" />
+      <!-- Siswa 3 (KANAN): Perempuan Kuncir Dua Melambai (Jalan Kiri-Kanan & ke Belakang) -->
+      <g transform="translate(540, 192)">
+        <g class="student-walk-3">
+          <g class="anim-walker">
+            <g class="anim-leg-a">
+              <rect x="14" y="48" width="8" height="20" rx="3" fill="#fed7aa" />
+              <rect x="12" y="65" width="12" height="6" rx="2" fill="#1e293b" />
+            </g>
+            <g class="anim-leg-b">
+              <rect x="26" y="48" width="8" height="20" rx="3" fill="#fed7aa" />
+              <rect x="24" y="65" width="12" height="6" rx="2" fill="#1e293b" />
+            </g>
+            <polygon points="10,36 38,36 43,54 5,54" fill="#dc2626" />
+            <rect x="11" y="17" width="26" height="22" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+            <rect x="14" y="17" width="4" height="16" rx="1.5" fill="#2563eb" />
+            <rect x="30" y="17" width="4" height="16" rx="1.5" fill="#2563eb" />
+            <g class="anim-wave-hand">
+              <line x1="36" y1="25" x2="49" y2="11" stroke="#fed7aa" stroke-width="5.2" stroke-linecap="round" />
+              <circle cx="50" cy="10" r="3.2" fill="#fed7aa" />
+            </g>
+            <circle cx="5" cy="8" r="5" fill="#1e293b" />
+            <circle cx="43" cy="8" r="5" fill="#1e293b" />
+            <circle cx="24" cy="9" r="12" fill="#fed7aa" />
+            <path d="M12 8 Q24 -7 36 8 Z" fill="#1e293b" />
+            <g class="anim-eye">
+              <circle cx="20" cy="10" r="1.6" fill="#1e293b" />
+              <circle cx="28" cy="10" r="1.6" fill="#1e293b" />
+            </g>
+            <circle cx="16.5" cy="13" r="2" fill="#fb7185" opacity="0.45" />
+            <circle cx="31.5" cy="13" r="2" fill="#fb7185" opacity="0.45" />
+            <path d="M19.5 14 Q24 18 28.5 14" stroke="#9a3412" stroke-width="1.5" fill="none" stroke-linecap="round" />
+          </g>
+        </g>
       </g>
 
-      <!-- Siswa 4: Membuang Sampah ke Tempat Sampah Hijau (Kanan) -->
-      <g transform="translate(612, 198)">
-        <!-- Tempat Sampah Hijau -->
+      <!-- Siswa 4 (KANAN): Laki-laki Menuju Tempat Sampah Hijau (Jalan Kanan-Kiri & ke Belakang) -->
+      <g transform="translate(626, 198)">
+        <!-- Tempat Sampah Hijau (Tetap) -->
         <rect x="44" y="32" width="28" height="36" rx="4" fill="#16a34a" stroke="#14532d" stroke-width="1.8" />
         <rect x="41" y="27" width="34" height="7" rx="2.5" fill="#22c55e" stroke="#14532d" stroke-width="1.4" />
         <circle cx="58" cy="50" r="5" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="5 3" />
-        <!-- Tubuh Siswa -->
-        <rect x="13" y="48" width="8" height="19" rx="3" fill="#fed7aa" />
-        <rect x="25" y="48" width="8" height="19" rx="3" fill="#fed7aa" />
-        <rect x="11" y="64" width="12" height="6" rx="2" fill="#1e293b" />
-        <rect x="23" y="64" width="12" height="6" rx="2" fill="#1e293b" />
-        <rect x="10" y="36" width="26" height="16" rx="3" fill="#dc2626" />
-        <rect x="10" y="18" width="26" height="22" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
-        <circle cx="23" cy="9" r="11.5" fill="#fed7aa" />
-        <path d="M11 8 Q23 -6 35 8 Z" fill="#1e293b" />
-        <circle cx="19" cy="10" r="1.5" fill="#1e293b" />
-        <circle cx="27" cy="10" r="1.5" fill="#1e293b" />
-        <path d="M19 14 Q23 17 27 14" stroke="#9a3412" stroke-width="1.4" fill="none" stroke-linecap="round" />
-        <line x1="34" y1="25" x2="46" y2="34" stroke="#fed7aa" stroke-width="4.5" stroke-linecap="round" />
+        <!-- Tubuh Siswa Melangkah -->
+        <g class="student-walk-4">
+          <g class="anim-walker">
+            <g class="anim-leg-a">
+              <rect x="13" y="48" width="8" height="19" rx="3" fill="#fed7aa" />
+              <rect x="11" y="64" width="12" height="6" rx="2" fill="#1e293b" />
+            </g>
+            <g class="anim-leg-b">
+              <rect x="25" y="48" width="8" height="19" rx="3" fill="#fed7aa" />
+              <rect x="23" y="64" width="12" height="6" rx="2" fill="#1e293b" />
+            </g>
+            <rect x="10" y="36" width="26" height="16" rx="3" fill="#dc2626" />
+            <rect x="10" y="18" width="26" height="22" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+            <circle cx="23" cy="9" r="11.5" fill="#fed7aa" />
+            <path d="M11 8 Q23 -6 35 8 Z" fill="#1e293b" />
+            <circle cx="19" cy="10" r="1.5" fill="#1e293b" />
+            <circle cx="27" cy="10" r="1.5" fill="#1e293b" />
+            <path d="M19 14 Q23 17 27 14" stroke="#9a3412" stroke-width="1.4" fill="none" stroke-linecap="round" />
+            <line x1="34" y1="25" x2="46" y2="34" stroke="#fed7aa" stroke-width="4.5" stroke-linecap="round" />
+          </g>
+        </g>
       </g>
     </svg>
   </main>
