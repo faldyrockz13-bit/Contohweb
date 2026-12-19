@@ -1,1236 +1,1482 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gotong Royong Jaga Persatuan — Pendidikan Pancasila Kelas 5 SD</title>
-  <!-- SEO & Open Graph Metadata for Web Sharing (WhatsApp, Telegram, Browser) -->
-  <meta name="description" content="Media pembelajaran interaktif Pendidikan Pancasila Kelas 5 SD tentang Gotong Royong Jaga Persatuan. Lengkap dengan Tujuan, Materi, Video, dan Kuis." />
-  <meta name="theme-color" content="#38bdf8" />
+  <title>Gotong Royong Jaga Persatuan - Pendidikan Pancasila Kelas 5 SD</title>
+
+  <!-- SEO & Open Graph Metadata untuk Preview Link di WhatsApp / Browser -->
+  <meta name="description" content="Media pembelajaran web interaktif Pendidikan Pancasila Kelas 5 SD tentang Gotong Royong Jaga Persatuan. Lengkap dengan Tujuan, Materi, Video, dan Kuis." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Gotong Royong Jaga Persatuan — Pendidikan Pancasila Kelas 5 SD" />
-  <meta property="og:description" content="Belajar gotong royong dan persatuan dengan seru melalui materi interaktif, video, dan kuis untuk siswa Kelas 5 SD. Buka langsung di browser!" />
+  <meta property="og:title" content="Gotong Royong Jaga Persatuan - Pendidikan Pancasila Kelas 5 SD" />
+  <meta property="og:description" content="Belajar gotong royong dan menjaga persatuan dengan seru bersama siswa Kelas 5 SD. Buka langsung di browser!" />
+  <meta name="theme-color" content="#56c2ff" />
+
   <!-- Google Fonts: Fredoka & Nunito -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    :root {
-      --font-display: 'Fredoka', system-ui, sans-serif;
-      --font-body: 'Nunito', system-ui, sans-serif;
-    }
 
-    * {
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* 1. CSS Reset Bersih */
+    *, *::before, *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
       margin: 0;
-      font-family: var(--font-body);
-      background: #e0f2fe;
-      color: #1e3a5f;
-      overflow-x: hidden;
-      min-height: 100vh;
-    }
-
-    .font-display {
-      font-family: var(--font-display);
-    }
-
-    /* Smooth View Transitions */
-    .page-view {
-      display: none;
-      opacity: 0;
-      transform: translateY(14px) scale(0.985);
-      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-      min-height: 100vh;
+      padding: 0;
       width: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
+      background-color: #e8f8ff;
+      color: #1e3a5f;
     }
-    .page-view.active {
+
+    /* Sistem Navigasi Layar */
+    .screen {
+      display: none;
+      width: 100%;
+      min-height: 100dvh;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    /* 2. Top Bar Kontrol */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    .ctrl-btn {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 2px solid #7dd3fc;
+      color: #0c4a6e;
+      border-radius: 9999px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(14, 116, 144, 0.16);
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.94);
+    }
+
+    .ctrl-btn.is-on {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+
+    /* 3. Halaman Awal (#screen-home) */
+    #screen-home {
+      justify-content: space-between;
+      background: linear-gradient(180deg, #56c2ff 0%, #9ce0ff 55%, #e8f8ff 100%);
+      overflow: hidden;
+    }
+
+    .home-hero {
+      flex: 1;
       display: flex;
       flex-direction: column;
-    }
-    .page-view.visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 72px 20px 16px;
+      z-index: 10;
     }
 
-    /* Animations */
-    @keyframes pulseGlow {
+    .school-svg {
+      width: 100%;
+      height: auto;
+      max-height: 45vh;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    /* Animasi */
+    @keyframes pulse {
       0%, 100% {
         transform: scale(1);
-        box-shadow: 0 10px 0 #d97706, 0 16px 32px rgba(245, 158, 11, 0.55), 0 0 0 0 rgba(251, 191, 36, 0.7);
+        box-shadow: 0 9px 0 #d97706, 0 14px 28px rgba(245, 158, 11, 0.5), 0 0 0 0 rgba(251, 191, 36, 0.7);
       }
       50% {
         transform: scale(1.06);
-        box-shadow: 0 12px 0 #d97706, 0 22px 40px rgba(245, 158, 11, 0.7), 0 0 0 14px rgba(251, 191, 36, 0);
+        box-shadow: 0 11px 0 #d97706, 0 18px 34px rgba(245, 158, 11, 0.65), 0 0 0 12px rgba(251, 191, 36, 0);
       }
     }
+
     .btn-start {
-      animation: pulseGlow 2.1s infinite ease-in-out;
+      width: 116px;
+      height: 116px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 30%, #fef08a 0%, #facc15 45%, #f59e0b 100%);
+      border: 5px solid #ffffff;
+      color: #7c2d12;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      animation: pulse 2s infinite ease-in-out;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
+
     .btn-start:active {
-      transform: translateY(6px) scale(0.96) !important;
-      box-shadow: 0 4px 0 #b45309, 0 8px 18px rgba(245, 158, 11, 0.45) !important;
+      transform: translateY(5px) scale(0.96);
       animation: none;
+      box-shadow: 0 4px 0 #b45309;
     }
 
     @keyframes waveFlag {
-      0%, 100% { transform: skewY(0deg) scaleX(1); }
-      50% { transform: skewY(-4deg) scaleX(0.96); }
+      0%, 100% { transform: skewY(0deg); }
+      50% { transform: skewY(-5deg); }
     }
+
     .flag-wave {
       transform-origin: left center;
-      animation: waveFlag 2.2s infinite ease-in-out;
+      animation: waveFlag 2s infinite ease-in-out;
     }
 
-    @keyframes floatCloud {
-      0%, 100% { transform: translateX(0px); }
-      50% { transform: translateX(18px); }
-    }
-    .cloud-float-1 { animation: floatCloud 7s infinite ease-in-out; }
-    .cloud-float-2 { animation: floatCloud 9s infinite ease-in-out reverse; }
-
-    @keyframes bounceSoft {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-    }
-    .bounce-soft {
-      animation: bounceSoft 2.8s infinite ease-in-out;
+    /* 4. Latar Menu & Batik Halus */
+    .bg-menu-batik {
+      background-color: #f0f9ff;
+      background-image:
+        radial-gradient(#bae6fd 1.2px, transparent 1.2px),
+        radial-gradient(circle at 10% 10%, rgba(56, 189, 248, 0.1) 0, transparent 40%),
+        radial-gradient(circle at 90% 90%, rgba(251, 191, 36, 0.12) 0, transparent 40%);
+      background-size: 24px 24px, 100% 100%, 100% 100%;
     }
 
-    /* Interactive Card Styles */
     .menu-card {
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
+
     .menu-card:hover {
-      transform: translateY(-6px) scale(1.03);
+      transform: translateY(-4px) scale(1.02);
     }
+
     .menu-card:active {
       transform: translateY(2px) scale(0.97);
     }
 
-    /* Pill Back Button */
-    .btn-back {
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-      box-shadow: 0 4px 0 #ca8a04, 0 8px 16px rgba(202, 138, 4, 0.25);
-    }
-    .btn-back:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 0 #ca8a04, 0 10px 20px rgba(202, 138, 4, 0.3);
-    }
-    .btn-back:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #ca8a04;
-    }
-
-    /* Subtle Batik / Ornament Pattern for Menu */
-    .bg-batik-pastel {
-      background-color: #f0f9ff;
-      background-image:
-        radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.12) 0, rgba(56, 189, 248, 0.12) 24px, transparent 25px),
-        radial-gradient(circle at 88% 82%, rgba(251, 191, 36, 0.14) 0, rgba(251, 191, 36, 0.14) 30px, transparent 31px),
-        radial-gradient(#bae6fd 1.2px, transparent 1.2px);
-      background-size: 100% 100%, 100% 100%, 26px 26px;
-    }
-
-    /* Home Schoolyard Background */
-    .home-bg {
-      background: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 52%, #bae6fd 100%);
-    }
-
-    /* Video Play Pulse */
-    @keyframes videoPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.08); }
-    }
-    .video-play-btn {
-      animation: videoPulse 2s infinite ease-in-out;
-    }
-
-    /* Progress bar shimmer */
-    .progress-fill {
-      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Audio toggle floating button */
-    .sound-btn {
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+    .btn-back-pill {
+      box-shadow: 0 4px 0 #ca8a04, 0 8px 16px rgba(202, 138, 4, 0.22);
       transition: transform 0.15s ease;
     }
-    .sound-btn:active {
-      transform: scale(0.92);
+
+    .btn-back-pill:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #ca8a04;
+    }
+
+    .progress-fill {
+      transition: width 0.35s ease;
+    }
+
+    @keyframes noteBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
+    }
+
+    .music-anim {
+      display: inline-block;
+      animation: noteBounce 0.8s infinite ease-in-out;
+    }
+
+    /* 5. Modal Overlay (Pengunjung, Login Admin & Konfirmasi) */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 74, 110, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
     }
   </style>
 </head>
 <body>
 
-  <!-- Top-Right Utility Buttons: Fullscreen (for Teachers) & Sound Toggle -->
-  <div class="fixed top-3 right-3 z-50 flex items-center gap-2">
-    <button id="fullscreenToggle" onclick="toggleFullscreen()" title="Layar Penuh untuk Presentasi Kelas"
-      class="sound-btn flex items-center gap-1.5 bg-white/95 hover:bg-white border-2 border-sky-300 text-sky-900 rounded-full px-3 py-2 text-xs sm:text-sm font-bold cursor-pointer">
-      <svg id="fsIconEnter" class="w-4 h-4 stroke-sky-800" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
-      </svg>
-      <svg id="fsIconExit" class="hidden w-4 h-4 stroke-sky-800" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/>
-      </svg>
-      <span class="hidden sm:inline" id="fsLabel">Layar Penuh</span>
+  <!-- TOP BAR KONTROL (Fixed di Atas) -->
+  <header class="top-bar" aria-label="Kontrol Media">
+    <button type="button" id="btnMusic" class="ctrl-btn" onclick="toggleMusic()" title="Musik Latar ON/OFF">
+      <span id="musicIcon">🎵</span>
+      <span class="hidden sm:inline" id="musicText">Musik: OFF</span>
     </button>
-
-    <button id="soundToggle" onclick="toggleSound()" title="Suara Efek"
-      class="sound-btn flex items-center gap-1.5 bg-white/95 hover:bg-white border-2 border-sky-300 text-sky-900 rounded-full px-3 py-2 text-xs sm:text-sm font-bold cursor-pointer">
-      <span id="soundIcon" class="text-base">🔊</span>
-      <span class="hidden sm:inline" id="soundLabel">Suara: ON</span>
+    <button type="button" id="btnSfx" class="ctrl-btn is-on" onclick="toggleSfx()" title="Suara Klik ON/OFF">
+      <span id="sfxIcon">🔊</span>
+      <span class="hidden sm:inline" id="sfxText">SFX: ON</span>
     </button>
-  </div>
+    <button type="button" id="btnFs" class="ctrl-btn" onclick="toggleFullscreen()" title="Layar Penuh">
+      <span id="fsIcon">⛶</span>
+      <span class="hidden sm:inline" id="fsText">Layar Penuh</span>
+    </button>
+    <button type="button" id="btnAdmin" class="ctrl-btn" onclick="openAdminModal()" title="Login Admin">
+      <span>🔒</span>
+      <span class="hidden sm:inline">Admin</span>
+    </button>
+  </header>
 
-  <!-- ==================== 1. HALAMAN DEPAN (HOME / SPLASH) ==================== -->
-  <section id="view-home" class="page-view active visible home-bg relative overflow-hidden justify-between items-center">
-    <!-- Floating Clouds -->
-    <div class="pointer-events-none absolute top-6 left-4 sm:left-12 cloud-float-1 opacity-90">
-      <svg width="110" height="52" viewBox="0 0 110 52" fill="none">
-        <ellipse cx="32" cy="34" rx="26" ry="16" fill="#FFFFFF"/>
-        <ellipse cx="56" cy="24" rx="28" ry="20" fill="#FFFFFF"/>
-        <ellipse cx="82" cy="34" rx="22" ry="14" fill="#FFFFFF"/>
-      </svg>
-    </div>
-    <div class="pointer-events-none absolute top-14 right-6 sm:right-20 cloud-float-2 opacity-85">
-      <svg width="96" height="46" viewBox="0 0 96 46" fill="none">
-        <ellipse cx="28" cy="30" rx="22" ry="13" fill="#FFFFFF"/>
-        <ellipse cx="52" cy="21" rx="24" ry="16" fill="#FFFFFF"/>
-        <ellipse cx="74" cy="31" rx="18" ry="12" fill="#FFFFFF"/>
-      </svg>
-    </div>
-
-    <!-- Sunbeams Top Left -->
-    <div class="pointer-events-none absolute -top-16 -left-16 w-48 h-48 rounded-full bg-yellow-300/35 blur-2xl"></div>
-
-    <!-- Top Title Badge (Canva Style) -->
-    <div class="relative z-10 w-full max-w-4xl px-4 pt-8 sm:pt-12 flex flex-col items-center">
-      <div class="relative bg-white/95 border-4 border-sky-400 rounded-[2.5rem] px-6 sm:px-10 py-4 sm:py-5 shadow-xl text-center">
-        <!-- Left Yellow Spark Accents -->
-        <svg class="hidden sm:block absolute -left-7 top-1/2 -translate-y-1/2 w-8 h-12" viewBox="0 0 32 48" fill="none">
-          <path d="M26 10L10 4" stroke="#FBBF24" stroke-width="5" stroke-linecap="round"/>
-          <path d="M26 24L4 24" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/>
-          <path d="M26 38L10 44" stroke="#FBBF24" stroke-width="5" stroke-linecap="round"/>
-        </svg>
-        <!-- Right Yellow Spark Accents -->
-        <svg class="hidden sm:block absolute -right-7 top-1/2 -translate-y-1/2 w-8 h-12" viewBox="0 0 32 48" fill="none">
-          <path d="M6 10L22 4" stroke="#FBBF24" stroke-width="5" stroke-linecap="round"/>
-          <path d="M6 24L28 24" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/>
-          <path d="M6 38L22 44" stroke="#FBBF24" stroke-width="5" stroke-linecap="round"/>
-        </svg>
-
-        <h1 class="font-display text-2xl sm:text-4xl md:text-5xl font-bold text-[#1e4b8f] leading-tight tracking-tight">
-          Gotong Royong<br class="sm:hidden" /> Jaga Persatuan
-        </h1>
-        <div class="mt-2 inline-flex items-center gap-2 bg-amber-100 border-2 border-amber-300 rounded-full px-4 py-1">
-          <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
-          <p class="text-xs sm:text-sm md:text-base font-extrabold text-[#1e3a5f]">
-            Pendidikan Pancasila &bull; Kelas 5 SD
-          </p>
+  <!-- ==================== SCREEN 1: HALAMAN AWAL ==================== -->
+  <main id="screen-home" class="screen active">
+    <!-- Bagian Atas / Tengah: Judul & Tombol START -->
+    <div class="home-hero">
+      <!-- Badge Judul -->
+      <div class="bg-white/95 border-4 border-amber-300 rounded-[2rem] px-6 sm:px-10 py-5 sm:py-6 shadow-xl max-w-xl w-full mb-7">
+        <div class="inline-block bg-amber-100 text-amber-800 border border-amber-300 rounded-full px-4 py-1 text-xs sm:text-sm font-bold mb-2">
+          Pendidikan Pancasila - Kelas 5 SD
         </div>
+        <h1 class="text-3xl sm:text-5xl font-bold text-[#1e4b8f] leading-tight">
+          Gotong Royong<br />Jaga Persatuan
+        </h1>
       </div>
-    </div>
 
-    <!-- Center Big Circular START Button -->
-    <div class="relative z-20 my-6 sm:my-8 flex flex-col items-center">
-      <button onclick="goToView('menu')"
-        class="btn-start cursor-pointer w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-gradient-to-b from-yellow-300 via-amber-400 to-orange-500 border-4 border-white flex flex-col items-center justify-center text-[#7c2d12] font-display font-bold text-2xl sm:text-3xl tracking-wider select-none">
-        <span>START</span>
-        <svg class="w-6 h-6 mt-0.5 fill-[#7c2d12]" viewBox="0 0 24 24">
-          <path d="M8 5v14l11-7z"/>
-        </svg>
+      <!-- Tombol START Bulat Berdenyut -->
+      <button type="button" class="btn-start" onclick="openVisitorModal()">
+        START
       </button>
-      <p class="mt-4 bg-white/80 backdrop-blur-sm px-4 py-1 rounded-full text-xs sm:text-sm font-bold text-sky-900 shadow">
-        Klik START untuk mulai belajar!
-      </p>
-      <p class="mt-2 bg-sky-900/15 backdrop-blur-sm px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-bold text-sky-950">
-        Buka di browser &bull; Klik ikon layar penuh untuk tampilan kelas
-      </p>
     </div>
 
-    <!-- Indonesian Elementary Schoolyard SVG Illustration (Bottom) -->
-    <div class="relative z-10 w-full mt-auto leading-none">
-      <svg class="w-full h-auto block" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Distant Hills -->
-        <path d="M0 190 Q200 100 420 185 T880 175 T1200 165 V320 H0 Z" fill="#4ade80"/>
-        <path d="M0 215 Q280 135 580 205 T1200 190 V320 H0 Z" fill="#22c55e"/>
+    <!-- Bagian Bawah: Ilustrasi SVG Pemandangan Halaman Sekolah Indonesia -->
+    <svg class="school-svg" viewBox="0 0 800 320" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi halaman sekolah SD Negeri dengan siswa bergotong royong">
+      <!-- Perbukitan Hijau -->
+      <path d="M0 165 Q160 95 320 155 T640 150 T800 140 V320 H0 Z" fill="#4ade80" />
+      <path d="M0 190 Q200 125 410 180 T800 165 V320 H0 Z" fill="#22c55e" />
 
-        <!-- School Building -->
-        <!-- Main Wall -->
-        <rect x="230" y="135" width="740" height="115" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
-        <!-- Side Wings -->
-        <rect x="190" y="145" width="120" height="105" rx="4" fill="#fde68a" stroke="#d97706" stroke-width="3"/>
-        <rect x="890" y="145" width="120" height="105" rx="4" fill="#fde68a" stroke="#d97706" stroke-width="3"/>
+      <!-- Pohon Kiri & Kanan -->
+      <g>
+        <rect x="38" y="128" width="18" height="92" rx="5" fill="#78350f" />
+        <circle cx="47" cy="112" r="38" fill="#15803d" />
+        <circle cx="24" cy="128" r="26" fill="#16a34a" />
+        <circle cx="70" cy="126" r="28" fill="#16a34a" />
 
-        <!-- Orange Tiled Roof -->
-        <polygon points="165,150 250,95 950,95 1035,150" fill="#ea580c" stroke="#9a3412" stroke-width="3"/>
-        <rect x="240" y="92" width="720" height="10" rx="5" fill="#c2410c"/>
-        <!-- Roof tile lines -->
-        <line x1="250" y1="115" x2="950" y2="115" stroke="#c2410c" stroke-width="2" stroke-dasharray="14 10"/>
-        <line x1="210" y1="133" x2="990" y2="133" stroke="#c2410c" stroke-width="2" stroke-dasharray="14 10"/>
+        <rect x="742" y="124" width="18" height="96" rx="5" fill="#78350f" />
+        <circle cx="751" cy="108" r="40" fill="#15803d" />
+        <circle cx="728" cy="126" r="28" fill="#16a34a" />
+        <circle cx="774" cy="124" r="28" fill="#16a34a" />
+      </g>
 
-        <!-- Center Porch & School Name Board -->
-        <rect x="520" y="150" width="160" height="100" fill="#fed7aa" stroke="#b45309" stroke-width="2"/>
-        <rect x="515" y="130" width="170" height="24" rx="6" fill="#1e40af" stroke="#ffffff" stroke-width="2"/>
-        <text x="600" y="146" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka, sans-serif" font-size="11" font-weight="700">SDN NUSANTARA</text>
+      <!-- Gedung Sekolah SD -->
+      <rect x="125" y="122" width="550" height="94" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2.5" />
+      <!-- Atap Genteng Terakota -->
+      <polygon points="95,126 165,72 635,72 705,126" fill="#ea580c" stroke="#9a3412" stroke-width="2.5" />
+      <line x1="145" y1="98" x2="655" y2="98" stroke="#c2410c" stroke-width="2" stroke-dasharray="10 8" />
+      <line x1="120" y1="114" x2="680" y2="114" stroke="#c2410c" stroke-width="2" stroke-dasharray="10 8" />
 
-        <!-- Doors -->
-        <rect x="572" y="182" width="26" height="68" rx="3" fill="#92400e"/>
-        <rect x="602" y="182" width="26" height="68" rx="3" fill="#92400e"/>
-        <circle cx="592" cy="218" r="2.5" fill="#fbbf24"/>
-        <circle cx="608" cy="218" r="2.5" fill="#fbbf24"/>
+      <!-- Serambi Tengah & Papan Nama -->
+      <rect x="335" y="132" width="130" height="84" fill="#fde68a" stroke="#b45309" stroke-width="2" />
+      <rect x="325" y="110" width="150" height="24" rx="5" fill="#1e40af" stroke="#ffffff" stroke-width="2" />
+      <text x="400" y="126" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="12" font-weight="700">SD NEGERI</text>
 
-        <!-- Windows Left -->
-        <g fill="#7dd3fc" stroke="#92400e" stroke-width="3">
-          <rect x="330" y="168" width="46" height="44" rx="4"/>
-          <rect x="405" y="168" width="46" height="44" rx="4"/>
-          <rect x="215" y="172" width="40" height="40" rx="4"/>
-        </g>
-        <!-- Windows Right -->
-        <g fill="#7dd3fc" stroke="#92400e" stroke-width="3">
-          <rect x="749" y="168" width="46" height="44" rx="4"/>
-          <rect x="824" y="168" width="46" height="44" rx="4"/>
-          <rect x="945" y="172" width="40" height="40" rx="4"/>
-        </g>
+      <!-- Pintu Cokelat -->
+      <rect x="380" y="156" width="19" height="60" rx="2" fill="#92400e" />
+      <rect x="401" y="156" width="19" height="60" rx="2" fill="#92400e" />
+      <rect x="180" y="156" width="24" height="60" rx="2" fill="#b45309" />
+      <rect x="596" y="156" width="24" height="60" rx="2" fill="#b45309" />
 
-        <!-- Pillars -->
-        <rect x="524" y="154" width="12" height="96" fill="#ffffff"/>
-        <rect x="664" y="154" width="12" height="96" fill="#ffffff"/>
+      <!-- Jendela -->
+      <g fill="#7dd3fc" stroke="#92400e" stroke-width="2.5">
+        <rect x="224" y="146" width="38" height="36" rx="3" />
+        <rect x="276" y="146" width="38" height="36" rx="3" />
+        <rect x="486" y="146" width="38" height="36" rx="3" />
+        <rect x="538" y="146" width="38" height="36" rx="3" />
+      </g>
 
-        <!-- Blue Courtyard Ground -->
-        <rect x="0" y="246" width="1200" height="74" fill="#38bdf8"/>
-        <path d="M0 246 H1200" stroke="#0284c7" stroke-width="4"/>
-        <!-- Courtyard Walkway -->
-        <polygon points="555,246 645,246 720,320 480,320" fill="#e0f2fe"/>
+      <!-- Lapangan Konblok -->
+      <rect x="0" y="214" width="800" height="106" fill="#cbd5e1" />
+      <line x1="0" y1="214" x2="800" y2="214" stroke="#64748b" stroke-width="3" />
+      <line x1="0" y1="242" x2="800" y2="242" stroke="#94a3b8" stroke-width="1" opacity="0.6" />
+      <line x1="0" y1="272" x2="800" y2="272" stroke="#94a3b8" stroke-width="1" opacity="0.6" />
+      <line x1="0" y1="300" x2="800" y2="300" stroke="#94a3b8" stroke-width="1" opacity="0.6" />
+      <!-- Jalan Setapak Tengah -->
+      <polygon points="365,214 435,214 520,320 280,320" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5" />
 
-        <!-- Indonesian Flagpole -->
-        <rect x="692" y="238" width="28" height="14" rx="3" fill="#94a3b8"/>
-        <rect x="703" y="42" width="6" height="200" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
-        <circle cx="706" cy="40" r="5" fill="#fbbf24"/>
-        <!-- Waving Red & White Flag -->
-        <g class="flag-wave" transform="translate(709, 46)">
-          <rect x="0" y="0" width="76" height="24" rx="2" fill="#ef4444"/>
-          <rect x="0" y="24" width="76" height="24" rx="2" fill="#ffffff"/>
-          <rect x="0" y="0" width="76" height="48" rx="2" stroke="#cbd5e1" stroke-width="1"/>
-        </g>
+      <!-- Tiang Bendera & Bendera Merah Putih -->
+      <rect x="486" y="206" width="24" height="12" rx="2" fill="#64748b" />
+      <rect x="496" y="34" width="4.5" height="174" fill="#f8fafc" stroke="#475569" stroke-width="1" />
+      <circle cx="498.2" cy="32" r="4.5" fill="#fbbf24" />
+      <g class="flag-wave" transform="translate(500.5, 36)">
+        <rect x="0" y="0" width="66" height="20" fill="#ef4444" />
+        <rect x="0" y="20" width="66" height="20" fill="#ffffff" />
+        <rect x="0" y="0" width="66" height="40" stroke="#cbd5e1" stroke-width="1" fill="none" />
+      </g>
 
-        <!-- Student 1 (Sweeping - Left) -->
-        <g transform="translate(260, 212)">
-          <!-- Legs -->
-          <rect x="20" y="54" width="9" height="22" rx="4" fill="#fde68a"/>
-          <rect x="33" y="54" width="9" height="22" rx="4" fill="#fde68a"/>
-          <rect x="18" y="72" width="13" height="7" rx="3" fill="#1e293b"/>
-          <rect x="31" y="72" width="13" height="7" rx="3" fill="#1e293b"/>
-          <!-- Red Shorts -->
-          <rect x="17" y="42" width="28" height="17" rx="4" fill="#dc2626"/>
-          <!-- White Shirt -->
-          <rect x="16" y="20" width="30" height="26" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-          <!-- Head & Hair -->
-          <circle cx="31" cy="10" r="13" fill="#fed7aa"/>
-          <path d="M18 9 Q31 -8 44 9 Q40 2 31 3 Q22 2 18 9 Z" fill="#1e293b"/>
-          <circle cx="27" cy="11" r="1.8" fill="#1e293b"/>
-          <circle cx="35" cy="11" r="1.8" fill="#1e293b"/>
-          <path d="M27 16 Q31 19 35 16" stroke="#9a3412" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-          <!-- Broom -->
-          <line x1="42" y1="28" x2="64" y2="70" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
-          <polygon points="58,68 74,64 78,80 56,82" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/>
-        </g>
+      <!-- Semak Hijau Kiri & Kanan -->
+      <g fill="#16a34a">
+        <circle cx="28" cy="222" r="30" />
+        <circle cx="72" cy="228" r="24" />
+        <circle cx="728" cy="228" r="24" />
+        <circle cx="774" cy="220" r="32" />
+      </g>
+      <circle cx="52" cy="222" r="4" fill="#fde047" />
+      <circle cx="752" cy="220" r="4" fill="#fb7185" />
 
-        <!-- Student 2 (Holding Trash Bin - Right) -->
-        <g transform="translate(860, 214)">
-          <!-- Trash Bin -->
-          <rect x="48" y="34" width="32" height="40" rx="5" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
-          <rect x="44" y="28" width="40" height="8" rx="3" fill="#22c55e" stroke="#14532d" stroke-width="1.5"/>
-          <circle cx="64" cy="54" r="6" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 3"/>
-          <!-- Legs -->
-          <rect x="14" y="54" width="9" height="21" rx="4" fill="#fed7aa"/>
-          <rect x="27" y="54" width="9" height="21" rx="4" fill="#fed7aa"/>
-          <rect x="12" y="71" width="13" height="7" rx="3" fill="#1e293b"/>
-          <rect x="25" y="71" width="13" height="7" rx="3" fill="#1e293b"/>
-          <!-- Red Skirt -->
-          <polygon points="12,42 38,42 42,60 8,60" fill="#dc2626"/>
-          <!-- White Shirt -->
-          <rect x="11" y="20" width="28" height="25" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-          <!-- Head & Pigtails -->
-          <circle cx="6" cy="8" r="5" fill="#1e293b"/>
-          <circle cx="44" cy="8" r="5" fill="#1e293b"/>
-          <circle cx="25" cy="10" r="13" fill="#fed7aa"/>
-          <path d="M12 8 Q25 -9 38 8 Q34 1 25 2 Q16 1 12 8 Z" fill="#1e293b"/>
-          <circle cx="21" cy="11" r="1.8" fill="#1e293b"/>
-          <circle cx="29" cy="11" r="1.8" fill="#1e293b"/>
-          <path d="M21 16 Q25 19 29 16" stroke="#9a3412" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-          <!-- Arm tossing paper -->
-          <line x1="36" y1="28" x2="54" y2="20" stroke="#fed7aa" stroke-width="5" stroke-linecap="round"/>
-          <circle cx="58" cy="21" r="4" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
-        </g>
+      <!-- Siswa 1: Menyapu (Kiri) -->
+      <g transform="translate(120, 198)">
+        <rect x="18" y="48" width="8" height="20" rx="3" fill="#fed7aa" />
+        <rect x="30" y="48" width="8" height="20" rx="3" fill="#fed7aa" />
+        <rect x="16" y="65" width="12" height="6" rx="2" fill="#1e293b" />
+        <rect x="28" y="65" width="12" height="6" rx="2" fill="#1e293b" />
+        <rect x="15" y="36" width="26" height="16" rx="3" fill="#dc2626" />
+        <rect x="14" y="18" width="28" height="22" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+        <circle cx="28" cy="9" r="11.5" fill="#fed7aa" />
+        <path d="M16 8 Q28 -6 40 8 Z" fill="#1e293b" />
+        <circle cx="24" cy="10" r="1.5" fill="#1e293b" />
+        <circle cx="32" cy="10" r="1.5" fill="#1e293b" />
+        <path d="M24 14 Q28 17 32 14" stroke="#9a3412" stroke-width="1.4" fill="none" stroke-linecap="round" />
+        <!-- Sapu -->
+        <line x1="38" y1="24" x2="58" y2="66" stroke="#b45309" stroke-width="3.5" stroke-linecap="round" />
+        <polygon points="52,64 66,60 70,74 50,76" fill="#f59e0b" stroke="#92400e" stroke-width="1.2" />
+      </g>
 
-        <!-- Bushes Left & Right -->
-        <g fill="#16a34a">
-          <circle cx="40" cy="248" r="36"/>
-          <circle cx="95" cy="252" r="30"/>
-          <circle cx="145" cy="258" r="24"/>
-          <circle cx="1055" cy="256" r="26"/>
-          <circle cx="1105" cy="250" r="32"/>
-          <circle cx="1165" cy="245" r="40"/>
-        </g>
-        <g fill="#22c55e">
-          <circle cx="52" cy="240" r="22"/>
-          <circle cx="106" cy="245" r="18"/>
-          <circle cx="1110" cy="242" r="20"/>
-          <circle cx="1158" cy="236" r="24"/>
-        </g>
-        <!-- Small Flowers -->
-        <circle cx="70" cy="246" r="4" fill="#fde047"/>
-        <circle cx="115" cy="252" r="4" fill="#fb7185"/>
-        <circle cx="1085" cy="252" r="4" fill="#fde047"/>
-        <circle cx="1135" cy="246" r="4" fill="#fb7185"/>
-      </svg>
-    </div>
-  </section>
+      <!-- Siswa 2: Memegang Pengki (Kiri Tengah) -->
+      <g transform="translate(208, 206)">
+        <rect x="14" y="44" width="7" height="18" rx="3" fill="#fed7aa" />
+        <rect x="25" y="44" width="7" height="18" rx="3" fill="#fed7aa" />
+        <rect x="12" y="59" width="11" height="6" rx="2" fill="#1e293b" />
+        <rect x="23" y="59" width="11" height="6" rx="2" fill="#1e293b" />
+        <polygon points="11,34 35,34 39,50 7,50" fill="#dc2626" />
+        <rect x="11" y="16" width="24" height="20" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+        <circle cx="8" cy="7" r="4" fill="#1e293b" />
+        <circle cx="38" cy="7" r="4" fill="#1e293b" />
+        <circle cx="23" cy="8" r="10.5" fill="#fed7aa" />
+        <path d="M12 7 Q23 -5 34 7 Z" fill="#1e293b" />
+        <circle cx="19" cy="9" r="1.4" fill="#1e293b" />
+        <circle cx="27" cy="9" r="1.4" fill="#1e293b" />
+        <path d="M19 13 Q23 16 27 13" stroke="#9a3412" stroke-width="1.3" fill="none" stroke-linecap="round" />
+        <!-- Pengki -->
+        <line x1="11" y1="26" x2="-4" y2="60" stroke="#0284c7" stroke-width="3" stroke-linecap="round" />
+        <polygon points="-14,58 4,58 1,68 -11,68" fill="#38bdf8" stroke="#0369a1" stroke-width="1.2" />
+      </g>
 
-  <!-- ==================== 2. MENU UTAMA ==================== -->
-  <section id="view-menu" class="page-view bg-batik-pastel relative items-center justify-center px-4 py-8 sm:py-12">
-    <!-- Subtle Traditional Indonesian Batik Corner Ornaments -->
-    <svg class="pointer-events-none absolute top-0 left-0 w-36 h-36 sm:w-52 sm:h-52 text-sky-300/45" viewBox="0 0 200 200" fill="none">
-      <path d="M0 0 H180 Q100 20 80 80 Q20 100 0 180 Z" fill="currentColor"/>
-      <circle cx="46" cy="46" r="22" stroke="#38bdf8" stroke-width="3" fill="none" opacity="0.5"/>
-      <circle cx="46" cy="46" r="10" fill="#7dd3fc" opacity="0.5"/>
+      <!-- Siswi 3: Tersenyum Ceria di Depan (Kanan Tengah) -->
+      <g transform="translate(530, 190) scale(1.12)">
+        <rect x="14" y="48" width="8" height="20" rx="3" fill="#fed7aa" />
+        <rect x="26" y="48" width="8" height="20" rx="3" fill="#fed7aa" />
+        <rect x="12" y="65" width="12" height="6" rx="2" fill="#1e293b" />
+        <rect x="24" y="65" width="12" height="6" rx="2" fill="#1e293b" />
+        <polygon points="10,36 38,36 43,54 5,54" fill="#dc2626" />
+        <rect x="11" y="17" width="26" height="22" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+        <rect x="14" y="17" width="4" height="16" rx="1.5" fill="#2563eb" />
+        <rect x="30" y="17" width="4" height="16" rx="1.5" fill="#2563eb" />
+        <circle cx="5" cy="8" r="5" fill="#1e293b" />
+        <circle cx="43" cy="8" r="5" fill="#1e293b" />
+        <circle cx="24" cy="9" r="12" fill="#fed7aa" />
+        <path d="M12 8 Q24 -7 36 8 Z" fill="#1e293b" />
+        <circle cx="20" cy="10" r="1.6" fill="#1e293b" />
+        <circle cx="28" cy="10" r="1.6" fill="#1e293b" />
+        <circle cx="16.5" cy="13" r="2" fill="#fb7185" opacity="0.45" />
+        <circle cx="31.5" cy="13" r="2" fill="#fb7185" opacity="0.45" />
+        <path d="M19.5 14 Q24 18 28.5 14" stroke="#9a3412" stroke-width="1.5" fill="none" stroke-linecap="round" />
+      </g>
+
+      <!-- Siswa 4: Membuang Sampah ke Tempat Sampah Hijau (Kanan) -->
+      <g transform="translate(612, 198)">
+        <!-- Tempat Sampah Hijau -->
+        <rect x="44" y="32" width="28" height="36" rx="4" fill="#16a34a" stroke="#14532d" stroke-width="1.8" />
+        <rect x="41" y="27" width="34" height="7" rx="2.5" fill="#22c55e" stroke="#14532d" stroke-width="1.4" />
+        <circle cx="58" cy="50" r="5" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="5 3" />
+        <!-- Tubuh Siswa -->
+        <rect x="13" y="48" width="8" height="19" rx="3" fill="#fed7aa" />
+        <rect x="25" y="48" width="8" height="19" rx="3" fill="#fed7aa" />
+        <rect x="11" y="64" width="12" height="6" rx="2" fill="#1e293b" />
+        <rect x="23" y="64" width="12" height="6" rx="2" fill="#1e293b" />
+        <rect x="10" y="36" width="26" height="16" rx="3" fill="#dc2626" />
+        <rect x="10" y="18" width="26" height="22" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+        <circle cx="23" cy="9" r="11.5" fill="#fed7aa" />
+        <path d="M11 8 Q23 -6 35 8 Z" fill="#1e293b" />
+        <circle cx="19" cy="10" r="1.5" fill="#1e293b" />
+        <circle cx="27" cy="10" r="1.5" fill="#1e293b" />
+        <path d="M19 14 Q23 17 27 14" stroke="#9a3412" stroke-width="1.4" fill="none" stroke-linecap="round" />
+        <line x1="34" y1="25" x2="46" y2="34" stroke="#fed7aa" stroke-width="4.5" stroke-linecap="round" />
+      </g>
     </svg>
-    <svg class="pointer-events-none absolute top-0 right-0 w-36 h-36 sm:w-52 sm:h-52 text-amber-300/40 rotate-90" viewBox="0 0 200 200" fill="none">
-      <path d="M0 0 H180 Q100 20 80 80 Q20 100 0 180 Z" fill="currentColor"/>
-      <circle cx="46" cy="46" r="22" stroke="#f59e0b" stroke-width="3" fill="none" opacity="0.45"/>
-      <circle cx="46" cy="46" r="10" fill="#fde68a" opacity="0.5"/>
+  </main>
+
+  <!-- ==================== SCREEN 2: MENU UTAMA ==================== -->
+  <section id="screen-menu" class="screen bg-menu-batik items-center justify-center px-4 py-16">
+    <!-- Ornamen Motif Batik Sudut Halus -->
+    <svg class="pointer-events-none absolute top-0 left-0 w-32 h-32 sm:w-44 sm:h-44 text-sky-300/40" viewBox="0 0 160 160" fill="none">
+      <path d="M0 0 H140 Q80 18 65 65 Q18 80 0 140 Z" fill="currentColor" />
+      <circle cx="38" cy="38" r="18" stroke="#38bdf8" stroke-width="2.5" opacity="0.5" />
     </svg>
-    <svg class="pointer-events-none absolute bottom-0 left-0 w-32 h-32 sm:w-44 sm:h-44 text-sky-300/35 -rotate-90" viewBox="0 0 200 200" fill="none">
-      <path d="M0 0 H180 Q100 20 80 80 Q20 100 0 180 Z" fill="currentColor"/>
+    <svg class="pointer-events-none absolute top-0 right-0 w-32 h-32 sm:w-44 sm:h-44 text-amber-300/35 rotate-90" viewBox="0 0 160 160" fill="none">
+      <path d="M0 0 H140 Q80 18 65 65 Q18 80 0 140 Z" fill="currentColor" />
     </svg>
-    <svg class="pointer-events-none absolute bottom-0 right-0 w-32 h-32 sm:w-44 sm:h-44 text-sky-300/35 rotate-180" viewBox="0 0 200 200" fill="none">
-      <path d="M0 0 H180 Q100 20 80 80 Q20 100 0 180 Z" fill="currentColor"/>
+    <svg class="pointer-events-none absolute bottom-0 left-0 w-28 h-28 sm:w-40 sm:h-40 text-sky-300/30 -rotate-90" viewBox="0 0 160 160" fill="none">
+      <path d="M0 0 H140 Q80 18 65 65 Q18 80 0 140 Z" fill="currentColor" />
+    </svg>
+    <svg class="pointer-events-none absolute bottom-0 right-0 w-28 h-28 sm:w-40 sm:h-40 text-sky-300/30 rotate-180" viewBox="0 0 160 160" fill="none">
+      <path d="M0 0 H140 Q80 18 65 65 Q18 80 0 140 Z" fill="currentColor" />
     </svg>
 
-    <div class="relative z-10 w-full max-w-2xl flex flex-col items-center">
-      <!-- Header Pill -->
-      <div class="bg-white border-4 border-sky-400 rounded-full px-8 sm:px-12 py-2.5 sm:py-3 shadow-lg mb-8 sm:mb-10">
-        <h2 class="font-display text-2xl sm:text-4xl font-bold text-[#1e4b8f] tracking-wide">
-          Menu Utama
-        </h2>
+    <div class="relative z-10 w-full max-w-xl flex flex-col items-center">
+      <!-- Judul Pil -->
+      <div class="bg-white border-4 border-sky-400 rounded-full px-8 sm:px-12 py-2.5 shadow-lg mb-3">
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#1e4b8f]">Menu Utama</h2>
+      </div>
+      <!-- Sapaan Pengunjung -->
+      <div id="visitorGreeting" class="hidden mb-5 bg-amber-100 border-2 border-amber-300 text-amber-900 font-bold text-sm sm:text-base px-5 py-1.5 rounded-full shadow-sm">
       </div>
 
-      <!-- 2x2 Menu Grid -->
-      <div class="grid grid-cols-2 gap-4 sm:gap-6 w-full max-w-xl">
+      <!-- Grid 2x2 Kartu Tombol -->
+      <div class="grid grid-cols-2 gap-4 sm:gap-6 w-full">
         <!-- TUJUAN -->
-        <button onclick="goToView('tujuan')"
-          class="menu-card cursor-pointer bg-white border-4 border-red-500 rounded-3xl p-4 sm:p-6 shadow-xl flex flex-col items-center justify-between gap-3">
-          <div class="w-16 h-16 sm:w-24 sm:h-24 flex items-center justify-center">
-            <!-- Target / Bullseye SVG -->
+        <button type="button" onclick="goWithSound('screen-tujuan')"
+          class="menu-card bg-white border-4 border-red-500 rounded-3xl p-4 sm:p-6 shadow-xl flex flex-col items-center gap-3 cursor-pointer">
+          <div class="w-16 h-16 sm:w-20 sm:h-20">
             <svg viewBox="0 0 100 100" class="w-full h-full">
-              <circle cx="48" cy="54" r="36" fill="#ef4444" stroke="#991b1b" stroke-width="3"/>
-              <circle cx="48" cy="54" r="25" fill="#ffffff"/>
-              <circle cx="48" cy="54" r="14" fill="#ef4444"/>
-              <circle cx="48" cy="54" r="5" fill="#fde047"/>
-              <!-- Arrow -->
-              <line x1="84" y1="18" x2="50" y2="52" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
-              <polygon points="48,54 58,49 53,44" fill="#334155"/>
-              <path d="M84 18 L92 14 L87 23 Z" fill="#ef4444"/>
-              <path d="M77 25 L80 14 L73 21 Z" fill="#f59e0b"/>
+              <circle cx="48" cy="54" r="34" fill="#ef4444" stroke="#991b1b" stroke-width="3" />
+              <circle cx="48" cy="54" r="23" fill="#ffffff" />
+              <circle cx="48" cy="54" r="12" fill="#ef4444" />
+              <circle cx="48" cy="54" r="4" fill="#fde047" />
+              <line x1="84" y1="18" x2="50" y2="52" stroke="#f59e0b" stroke-width="5" stroke-linecap="round" />
+              <polygon points="48,54 58,49 53,44" fill="#334155" />
             </svg>
           </div>
-          <div class="w-full bg-red-500 text-white font-display font-bold text-sm sm:text-xl py-1.5 sm:py-2 rounded-full tracking-wide shadow-inner">
-            TUJUAN
-          </div>
+          <span class="w-full bg-red-500 text-white font-bold text-sm sm:text-lg py-1.5 rounded-full">TUJUAN</span>
         </button>
 
         <!-- MATERI -->
-        <button onclick="goToView('materi')"
-          class="menu-card cursor-pointer bg-white border-4 border-amber-400 rounded-3xl p-4 sm:p-6 shadow-xl flex flex-col items-center justify-between gap-3">
-          <div class="w-16 h-16 sm:w-24 sm:h-24 flex items-center justify-center">
-            <!-- Open Book SVG -->
+        <button type="button" onclick="goWithSound('screen-materi')"
+          class="menu-card bg-white border-4 border-amber-400 rounded-3xl p-4 sm:p-6 shadow-xl flex flex-col items-center gap-3 cursor-pointer">
+          <div class="w-16 h-16 sm:w-20 sm:h-20">
             <svg viewBox="0 0 100 100" class="w-full h-full">
-              <path d="M12 28 Q32 22 50 32 Q68 22 88 28 V76 Q68 70 50 80 Q32 70 12 76 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="3"/>
-              <path d="M16 32 Q33 27 48 36 V74 Q33 65 16 71 Z" fill="#ffffff"/>
-              <path d="M84 32 Q67 27 52 36 V74 Q67 65 84 71 Z" fill="#f8fafc"/>
-              <line x1="22" y1="43" x2="42" y2="41" stroke="#93c5fd" stroke-width="3" stroke-linecap="round"/>
-              <line x1="22" y1="52" x2="42" y2="50" stroke="#93c5fd" stroke-width="3" stroke-linecap="round"/>
-              <line x1="22" y1="61" x2="36" y2="60" stroke="#93c5fd" stroke-width="3" stroke-linecap="round"/>
-              <line x1="58" y1="41" x2="78" y2="43" stroke="#93c5fd" stroke-width="3" stroke-linecap="round"/>
-              <line x1="58" y1="50" x2="78" y2="52" stroke="#93c5fd" stroke-width="3" stroke-linecap="round"/>
-              <!-- Bookmark -->
-              <path d="M62 27 V52 L67 47 L72 52 V27 Z" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/>
+              <path d="M12 28 Q32 22 50 32 Q68 22 88 28 V76 Q68 70 50 80 Q32 70 12 76 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="3" />
+              <path d="M16 32 Q33 27 48 36 V74 Q33 65 16 71 Z" fill="#ffffff" />
+              <path d="M84 32 Q67 27 52 36 V74 Q67 65 84 71 Z" fill="#f8fafc" />
+              <path d="M62 27 V52 L67 47 L72 52 V27 Z" fill="#fbbf24" />
             </svg>
           </div>
-          <div class="w-full bg-amber-400 text-[#78350f] font-display font-bold text-sm sm:text-xl py-1.5 sm:py-2 rounded-full tracking-wide shadow-inner">
-            MATERI
-          </div>
+          <span class="w-full bg-amber-400 text-[#78350f] font-bold text-sm sm:text-lg py-1.5 rounded-full">MATERI</span>
         </button>
 
         <!-- VIDEO -->
-        <button onclick="goToView('video')"
-          class="menu-card cursor-pointer bg-white border-4 border-emerald-500 rounded-3xl p-4 sm:p-6 shadow-xl flex flex-col items-center justify-between gap-3">
-          <div class="w-16 h-16 sm:w-24 sm:h-24 flex items-center justify-center">
-            <!-- Play Screen / TV SVG -->
+        <button type="button" onclick="goWithSound('screen-video')"
+          class="menu-card bg-white border-4 border-emerald-500 rounded-3xl p-4 sm:p-6 shadow-xl flex flex-col items-center gap-3 cursor-pointer">
+          <div class="w-16 h-16 sm:w-20 sm:h-20">
             <svg viewBox="0 0 100 100" class="w-full h-full">
-              <rect x="12" y="22" width="76" height="56" rx="14" fill="#22c55e" stroke="#15803d" stroke-width="3"/>
-              <rect x="20" y="30" width="60" height="40" rx="8" fill="#16a34a"/>
-              <polygon points="43,39 43,61 63,50" fill="#ffffff"/>
-              <circle cx="34" cy="80" r="4" fill="#15803d"/>
-              <circle cx="66" cy="80" r="4" fill="#15803d"/>
+              <rect x="12" y="22" width="76" height="56" rx="14" fill="#22c55e" stroke="#15803d" stroke-width="3" />
+              <rect x="20" y="30" width="60" height="40" rx="8" fill="#16a34a" />
+              <polygon points="43,39 43,61 63,50" fill="#ffffff" />
             </svg>
           </div>
-          <div class="w-full bg-emerald-500 text-white font-display font-bold text-sm sm:text-xl py-1.5 sm:py-2 rounded-full tracking-wide shadow-inner">
-            VIDEO
-          </div>
+          <span class="w-full bg-emerald-500 text-white font-bold text-sm sm:text-lg py-1.5 rounded-full">VIDEO</span>
         </button>
 
         <!-- KUIS -->
-        <button onclick="goToView('kuis')"
-          class="menu-card cursor-pointer bg-white border-4 border-sky-500 rounded-3xl p-4 sm:p-6 shadow-xl flex flex-col items-center justify-between gap-3">
-          <div class="w-16 h-16 sm:w-24 sm:h-24 flex items-center justify-center">
-            <!-- Question Bubble & Checklist SVG -->
+        <button type="button" onclick="goWithSound('screen-kuis')"
+          class="menu-card bg-white border-4 border-sky-500 rounded-3xl p-4 sm:p-6 shadow-xl flex flex-col items-center gap-3 cursor-pointer">
+          <div class="w-16 h-16 sm:w-20 sm:h-20">
             <svg viewBox="0 0 100 100" class="w-full h-full">
-              <!-- Checklist Paper -->
-              <rect x="46" y="18" width="42" height="58" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="3"/>
-              <path d="M54 32 L58 36 L65 28" stroke="#22c55e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-              <line x1="69" y1="33" x2="81" y2="33" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-              <path d="M54 47 L58 51 L65 43" stroke="#22c55e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-              <line x1="69" y1="48" x2="81" y2="48" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-              <path d="M54 62 L58 66 L65 58" stroke="#22c55e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-              <line x1="69" y1="63" x2="81" y2="63" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-              <!-- Yellow Question Bubble -->
-              <circle cx="34" cy="44" r="24" fill="#fbbf24" stroke="#d97706" stroke-width="3"/>
-              <path d="M22 62 L18 76 L34 66 Z" fill="#fbbf24" stroke="#d97706" stroke-width="2.5" stroke-linejoin="round"/>
+              <rect x="46" y="18" width="42" height="58" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="3" />
+              <path d="M54 32 L58 36 L65 28" stroke="#22c55e" stroke-width="3.5" stroke-linecap="round" fill="none" />
+              <path d="M54 47 L58 51 L65 43" stroke="#22c55e" stroke-width="3.5" stroke-linecap="round" fill="none" />
+              <path d="M54 62 L58 66 L65 58" stroke="#22c55e" stroke-width="3.5" stroke-linecap="round" fill="none" />
+              <circle cx="34" cy="44" r="24" fill="#fbbf24" stroke="#d97706" stroke-width="3" />
               <text x="34" y="54" text-anchor="middle" fill="#78350f" font-family="Fredoka, sans-serif" font-size="30" font-weight="700">?</text>
             </svg>
           </div>
-          <div class="w-full bg-sky-500 text-white font-display font-bold text-sm sm:text-xl py-1.5 sm:py-2 rounded-full tracking-wide shadow-inner">
-            KUIS
-          </div>
+          <span class="w-full bg-sky-500 text-white font-bold text-sm sm:text-lg py-1.5 rounded-full">KUIS</span>
         </button>
       </div>
 
-      <!-- Bottom-left / Floating BACK Button -->
-      <div class="w-full max-w-xl mt-8 flex justify-start">
-        <button onclick="goToView('home')"
-          class="btn-back cursor-pointer bg-gradient-to-b from-yellow-300 to-amber-400 border-2 border-white text-[#78350f] font-display font-bold text-sm sm:text-base px-5 py-2.5 rounded-full flex items-center gap-2">
-          <span>&larr;</span> BACK
+      <!-- Tombol BACK Kuning -->
+      <div class="w-full mt-8 flex justify-start">
+        <button type="button" onclick="goWithSound('screen-home')"
+          class="btn-back-pill bg-gradient-to-b from-yellow-300 to-amber-400 border-2 border-white text-[#78350f] font-bold px-5 py-2.5 rounded-full cursor-pointer">
+          &larr; BACK
         </button>
       </div>
     </div>
   </section>
 
-  <!-- ==================== 3. HALAMAN TUJUAN ==================== -->
-  <section id="view-tujuan" class="page-view bg-batik-pastel items-center px-4 py-6 sm:py-10">
-    <div class="w-full max-w-3xl flex flex-col gap-6">
-      <!-- Header -->
+  <!-- ==================== SCREEN 3: TUJUAN ==================== -->
+  <section id="screen-tujuan" class="screen bg-menu-batik items-center px-4 py-16">
+    <div class="w-full max-w-2xl flex flex-col gap-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <button onclick="goToView('menu')"
-          class="btn-back cursor-pointer bg-gradient-to-b from-yellow-300 to-amber-400 border-2 border-white text-[#78350f] font-display font-bold text-sm sm:text-base px-5 py-2 rounded-full flex items-center gap-2">
-          <span>&larr;</span> BACK
+        <button type="button" onclick="goWithSound('screen-menu')"
+          class="btn-back-pill bg-gradient-to-b from-yellow-300 to-amber-400 border-2 border-white text-[#78350f] font-bold px-5 py-2 rounded-full cursor-pointer">
+          &larr; Menu Utama
         </button>
-        <div class="bg-red-500 border-4 border-white text-white font-display font-bold text-xl sm:text-2xl px-7 py-2 rounded-full shadow-lg flex items-center gap-2">
-          <span>🎯</span> TUJUAN PEMBELAJARAN
+        <div class="bg-red-500 border-4 border-white text-white font-bold text-lg sm:text-xl px-6 py-2 rounded-full shadow-md">
+          🎯 TUJUAN PEMBELAJARAN
         </div>
       </div>
 
-      <!-- Content Card -->
-      <div class="bg-white border-4 border-red-400 rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
-        <div class="bg-red-50 border-2 border-red-200 rounded-2xl p-4 sm:p-5">
-          <h3 class="font-display text-lg sm:text-xl font-bold text-red-700 mb-1">Capaian Pembelajaran (CP)</h3>
-          <p class="text-sm sm:text-base text-slate-700 leading-relaxed font-semibold">
-            Peserta didik mampu memahami makna gotong royong sebagai wujud nyata persatuan dan kesatuan bangsa serta mempraktikkannya dalam kehidupan sehari-hari di lingkungan sekolah, rumah, dan masyarakat.
+      <div class="bg-white border-4 border-red-400 rounded-3xl p-5 sm:p-7 shadow-xl space-y-4">
+        <div class="bg-red-50 border-2 border-red-200 rounded-2xl p-4">
+          <h3 class="font-bold text-red-700 text-lg mb-1">1. Memahami Makna Gotong Royong</h3>
+          <p class="text-slate-700 font-semibold text-sm sm:text-base">
+            Siswa mampu menjelaskan pengertian gotong royong sebagai budaya bangsa Indonesia yang mempererat persatuan.
           </p>
         </div>
-
-        <div>
-          <h3 class="font-display text-lg sm:text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
-            <span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span>
-            Setelah mempelajari materi ini, kamu diharapkan dapat:
-          </h3>
-          <ul class="space-y-3">
-            <li class="flex items-start gap-3 bg-rose-50/70 p-3.5 rounded-2xl border border-red-100">
-              <span class="flex-shrink-0 w-8 h-8 rounded-full bg-red-500 text-white font-display font-bold flex items-center justify-center">1</span>
-              <span class="text-sm sm:text-base font-bold text-slate-700 pt-1">Menjelaskan pengertian gotong royong dengan bahasa sendiri secara benar.</span>
-            </li>
-            <li class="flex items-start gap-3 bg-rose-50/70 p-3.5 rounded-2xl border border-red-100">
-              <span class="flex-shrink-0 w-8 h-8 rounded-full bg-red-500 text-white font-display font-bold flex items-center justify-center">2</span>
-              <span class="text-sm sm:text-base font-bold text-slate-700 pt-1">Mengidentifikasi manfaat gotong royong bagi persatuan, kerukunan, dan kebersamaan.</span>
-            </li>
-            <li class="flex items-start gap-3 bg-rose-50/70 p-3.5 rounded-2xl border border-red-100">
-              <span class="flex-shrink-0 w-8 h-8 rounded-full bg-red-500 text-white font-display font-bold flex items-center justify-center">3</span>
-              <span class="text-sm sm:text-base font-bold text-slate-700 pt-1">Memberikan contoh sikap gotong royong di sekolah, rumah, dan masyarakat.</span>
-            </li>
-            <li class="flex items-start gap-3 bg-rose-50/70 p-3.5 rounded-2xl border border-red-100">
-              <span class="flex-shrink-0 w-8 h-8 rounded-full bg-red-500 text-white font-display font-bold flex items-center justify-center">4</span>
-              <span class="text-sm sm:text-base font-bold text-slate-700 pt-1">Menerapkan nilai kerja sama dan tolong-menolong tanpa membeda-bedakan teman.</span>
-            </li>
-          </ul>
+        <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4">
+          <h3 class="font-bold text-amber-800 text-lg mb-1">2. Mengidentifikasi Manfaat Kebersamaan</h3>
+          <p class="text-slate-700 font-semibold text-sm sm:text-base">
+            Siswa mampu menyebutkan manfaat gotong royong bagi kerukunan, kerja sama, dan persatuan di lingkungan sekitar.
+          </p>
+        </div>
+        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
+          <h3 class="font-bold text-emerald-800 text-lg mb-1">3. Menerapkan dalam Kehidupan Sehari-hari</h3>
+          <p class="text-slate-700 font-semibold text-sm sm:text-base">
+            Siswa mampu mempraktikkan sikap tolong-menolong dan gotong royong di sekolah, rumah, dan masyarakat tanpa membeda-bedakan teman.
+          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== 4. HALAMAN MATERI ==================== -->
-  <section id="view-materi" class="page-view bg-batik-pastel items-center px-4 py-6 sm:py-10">
-    <div class="w-full max-w-3xl flex flex-col gap-5">
-      <!-- Header -->
+  <!-- ==================== SCREEN 4: MATERI ==================== -->
+  <section id="screen-materi" class="screen bg-menu-batik items-center px-4 py-16">
+    <div class="w-full max-w-2xl flex flex-col gap-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <button onclick="goToView('menu')"
-          class="btn-back cursor-pointer bg-gradient-to-b from-yellow-300 to-amber-400 border-2 border-white text-[#78350f] font-display font-bold text-sm sm:text-base px-5 py-2 rounded-full flex items-center gap-2">
-          <span>&larr;</span> BACK
+        <button type="button" onclick="goWithSound('screen-menu')"
+          class="btn-back-pill bg-gradient-to-b from-yellow-300 to-amber-400 border-2 border-white text-[#78350f] font-bold px-5 py-2 rounded-full cursor-pointer">
+          &larr; Menu Utama
         </button>
-        <div class="bg-amber-400 border-4 border-white text-[#78350f] font-display font-bold text-xl sm:text-2xl px-7 py-2 rounded-full shadow-lg flex items-center gap-2">
-          <span>📖</span> MATERI BELAJAR
+        <div class="bg-amber-400 border-4 border-white text-[#78350f] font-bold text-lg sm:text-xl px-6 py-2 rounded-full shadow-md">
+          📖 MATERI BELAJAR
         </div>
       </div>
 
-      <!-- Slide Tabs -->
-      <div class="flex flex-wrap justify-center gap-2" id="materiTabs">
-        <!-- Generated by JS -->
-      </div>
+      <!-- Tab Navigasi Materi -->
+      <div id="materiTabs" class="flex flex-wrap justify-center gap-2"></div>
 
-      <!-- Interactive Storybook Card -->
-      <div class="bg-white border-4 border-amber-400 rounded-3xl p-6 sm:p-8 shadow-xl min-h-[300px] flex flex-col justify-between">
-        <div id="materiContent" class="space-y-4">
-          <!-- Populated dynamically by JS -->
-        </div>
+      <!-- Kartu Materi Interaktif -->
+      <div class="bg-white border-4 border-amber-400 rounded-3xl p-5 sm:p-7 shadow-xl min-h-[260px] flex flex-col justify-between">
+        <div id="materiBody" class="space-y-4"></div>
 
-        <!-- Prev / Next Navigation -->
-        <div class="mt-8 pt-4 border-t-2 border-amber-100 flex items-center justify-between gap-3">
-          <button id="materiPrevBtn" onclick="changeMateriSlide(-1)"
-            class="cursor-pointer bg-amber-100 hover:bg-amber-200 disabled:opacity-40 disabled:cursor-not-allowed text-amber-900 font-display font-bold px-4 sm:px-6 py-2.5 rounded-full transition">
+        <div class="mt-6 pt-4 border-t-2 border-amber-100 flex items-center justify-between">
+          <button type="button" id="materiPrev" onclick="moveMateri(-1)"
+            class="bg-amber-100 hover:bg-amber-200 disabled:opacity-40 text-amber-900 font-bold px-4 py-2 rounded-full cursor-pointer">
             &larr; Sebelumnya
           </button>
-          <span id="materiCounter" class="font-display font-bold text-amber-700 text-sm sm:text-base">
-            Halaman 1 / 4
-          </span>
-          <button id="materiNextBtn" onclick="changeMateriSlide(1)"
-            class="cursor-pointer bg-amber-400 hover:bg-amber-500 disabled:opacity-40 disabled:cursor-not-allowed text-[#78350f] font-display font-bold px-4 sm:px-6 py-2.5 rounded-full shadow transition">
-            Selanjutnya &rarr;
+          <span id="materiCounter" class="text-sm font-bold text-amber-800">1 / 3</span>
+          <button type="button" id="materiNext" onclick="moveMateri(1)"
+            class="bg-amber-400 hover:bg-amber-500 disabled:opacity-40 text-[#78350f] font-bold px-4 py-2 rounded-full cursor-pointer">
+            Berikutnya &rarr;
           </button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== 5. HALAMAN VIDEO ==================== -->
-  <section id="view-video" class="page-view bg-batik-pastel items-center px-4 py-6 sm:py-10">
-    <div class="w-full max-w-3xl flex flex-col gap-6">
-      <!-- Header -->
+  <!-- ==================== SCREEN 5: VIDEO ==================== -->
+  <section id="screen-video" class="screen bg-menu-batik items-center px-4 py-16">
+    <div class="w-full max-w-2xl flex flex-col gap-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <button onclick="goToView('menu')"
-          class="btn-back cursor-pointer bg-gradient-to-b from-yellow-300 to-amber-400 border-2 border-white text-[#78350f] font-display font-bold text-sm sm:text-base px-5 py-2 rounded-full flex items-center gap-2">
-          <span>&larr;</span> BACK
+        <button type="button" onclick="goWithSound('screen-menu')"
+          class="btn-back-pill bg-gradient-to-b from-yellow-300 to-amber-400 border-2 border-white text-[#78350f] font-bold px-5 py-2 rounded-full cursor-pointer">
+          &larr; Menu Utama
         </button>
-        <div class="bg-emerald-500 border-4 border-white text-white font-display font-bold text-xl sm:text-2xl px-7 py-2 rounded-full shadow-lg flex items-center gap-2">
-          <span>🎬</span> VIDEO PEMBELAJARAN
+        <div class="bg-emerald-500 border-4 border-white text-white font-bold text-lg sm:text-xl px-6 py-2 rounded-full shadow-md">
+          🎬 VIDEO PEMBELAJARAN
         </div>
       </div>
 
-      <!-- Video Container Card -->
-      <div class="bg-white border-4 border-emerald-500 rounded-3xl p-5 sm:p-7 shadow-xl space-y-5">
-        <div class="text-center">
-          <h3 class="font-display text-xl sm:text-2xl font-bold text-emerald-700">
-            Animasi: "Bersama Kita Kuat, Gotong Royong Jaga Persatuan!"
-          </h3>
-          <p class="text-sm text-slate-600 font-semibold mt-1">Tonton simulasi video edukasi di bawah ini, lalu jawab pertanyaan refleksinya ya!</p>
-        </div>
-
-        <!-- Styled Interactive Video Player Simulation -->
-        <div id="videoPlayerBox" class="relative w-full aspect-video rounded-2xl overflow-hidden bg-gradient-to-br from-sky-400 via-emerald-400 to-teal-500 border-4 border-emerald-200 shadow-inner flex flex-col items-center justify-center p-4 text-center">
-          <!-- Idle State -->
-          <div id="videoOverlay" class="flex flex-col items-center gap-3">
-            <button onclick="toggleVideoSimulation()"
-              class="video-play-btn cursor-pointer w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white/95 hover:bg-white shadow-2xl flex items-center justify-center border-4 border-emerald-500">
-              <svg class="w-10 h-10 sm:w-12 sm:h-12 fill-emerald-600 ml-1" viewBox="0 0 24 24">
-                <path d="M8 5v14l11-7z"/>
-              </svg>
-            </button>
-            <span class="bg-black/35 text-white font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full backdrop-blur-sm">
-              Klik untuk memutar animasi singkat
-            </span>
-            <p class="bg-white/85 text-emerald-950 text-[11px] sm:text-xs font-bold px-3 py-1 rounded-full shadow">
-              Tips Guru: Ganti area ini dengan embed &lt;iframe&gt; YouTube atau tag &lt;video&gt; MP4 sesuai kebutuhan kelas.
-            </p>
-          </div>
-
-          <!-- Playing Simulation State -->
-          <div id="videoPlayingScene" class="hidden w-full h-full flex-col items-center justify-between py-2">
-            <div class="flex items-center gap-2 bg-white/90 px-4 py-1 rounded-full text-emerald-800 font-bold text-xs sm:text-sm shadow">
-              <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse"></span>
-              Sedang Diputar...
-            </div>
-
-            <div id="videoSceneContent" class="my-auto px-4 max-w-md bg-white/90 rounded-2xl p-4 shadow-lg border-2 border-emerald-300">
-              <div id="videoSceneEmoji" class="text-5xl mb-2">🧹🤝🏫</div>
-              <p id="videoSceneText" class="font-display font-bold text-base sm:text-lg text-slate-800">
-                Adegan 1: Siswa kelas 5 bergotong royong membersihkan kelas sebelum bel masuk.
-              </p>
-            </div>
-
-            <div class="w-full max-w-md flex items-center gap-3 bg-black/40 px-3 py-2 rounded-full">
-              <button onclick="toggleVideoSimulation()" class="cursor-pointer text-white font-bold text-xs bg-emerald-600 hover:bg-emerald-700 px-3 py-1 rounded-full">
-                ⏸ Jeda
-              </button>
-              <div class="flex-1 h-2 bg-white/30 rounded-full overflow-hidden">
-                <div id="videoProgress" class="h-full bg-yellow-300 rounded-full progress-fill" style="width: 10%"></div>
-              </div>
-              <span id="videoTimeText" class="text-white text-xs font-bold">1/4</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Reflection Questions -->
-        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 sm:p-5">
-          <h4 class="font-display text-base sm:text-lg font-bold text-emerald-800 mb-2">
-            💭 Pertanyaan Refleksi untuk Kamu:
-          </h4>
-          <ol class="list-decimal list-inside space-y-1.5 text-sm sm:text-base font-semibold text-slate-700">
-            <li>Mengapa pekerjaan membersihkan kelas terasa lebih ringan jika dikerjakan bersama?</li>
-            <li>Bagaimana perasaanmu saat berhasil menyelesaikan tugas kelompok dengan kompak?</li>
-            <li>Gotong royong apa yang ingin kamu lakukan di rumah minggu ini?</li>
-          </ol>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 6. HALAMAN KUIS ==================== -->
-  <section id="view-kuis" class="page-view bg-batik-pastel items-center px-4 py-6 sm:py-10">
-    <div class="w-full max-w-3xl flex flex-col gap-5">
-      <!-- Header -->
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <button onclick="goToView('menu')"
-          class="btn-back cursor-pointer bg-gradient-to-b from-yellow-300 to-amber-400 border-2 border-white text-[#78350f] font-display font-bold text-sm sm:text-base px-5 py-2 rounded-full flex items-center gap-2">
-          <span>&larr;</span> BACK
-        </button>
-        <div class="bg-sky-500 border-4 border-white text-white font-display font-bold text-xl sm:text-2xl px-7 py-2 rounded-full shadow-lg flex items-center gap-2">
-          <span>❓</span> KUIS INTERAKTIF
-        </div>
-      </div>
-
-      <!-- Quiz Active Card -->
-      <div id="quizCard" class="bg-white border-4 border-sky-500 rounded-3xl p-6 sm:p-8 shadow-xl space-y-5">
-        <!-- Progress Bar -->
-        <div>
-          <div class="flex justify-between items-center text-sm font-display font-bold text-sky-800 mb-1.5">
-            <span id="quizProgressLabel">Soal 1 / 5</span>
-            <span id="quizScoreLive">Skor: 0</span>
-          </div>
-          <div class="w-full h-3.5 bg-sky-100 rounded-full overflow-hidden border border-sky-200">
-            <div id="quizProgressBar" class="h-full bg-gradient-to-r from-sky-400 to-blue-600 rounded-full progress-fill" style="width: 20%"></div>
-          </div>
-        </div>
-
-        <!-- Question -->
-        <h3 id="quizQuestion" class="font-display text-lg sm:text-2xl font-bold text-slate-800 leading-snug">
-          Memuat soal...
+      <div class="bg-white border-4 border-emerald-500 rounded-3xl p-5 sm:p-7 shadow-xl space-y-4">
+        <h3 class="text-lg sm:text-xl font-bold text-emerald-800 text-center">
+          Video: Gotong Royong Jaga Persatuan di Sekolah
         </h3>
 
-        <!-- Options -->
-        <div id="quizOptions" class="grid grid-cols-1 gap-3">
-          <!-- Populated by JS -->
+        <!-- Bingkai Video Responsif 16:9 -->
+        <div class="w-full aspect-video rounded-2xl overflow-hidden bg-gradient-to-br from-sky-400 via-emerald-400 to-teal-500 border-4 border-emerald-200 flex flex-col items-center justify-center p-4 text-center text-white">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white/95 flex items-center justify-center shadow-lg mb-3">
+            <svg class="w-8 h-8 sm:w-10 sm:h-10 fill-emerald-600 ml-1" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </div>
+          <p class="font-bold text-sm sm:text-base drop-shadow">Placeholder Video 16:9</p>
+          <p class="text-xs sm:text-sm text-white/95 mt-1 max-w-md">
+            Ganti area ini dengan tag <code class="bg-black/25 px-1.5 py-0.5 rounded">&lt;iframe&gt;</code> YouTube atau <code class="bg-black/25 px-1.5 py-0.5 rounded">&lt;video&gt;</code> MP4 sesuai materi kelas.
+          </p>
         </div>
 
-        <!-- Instant Feedback Box -->
-        <div id="quizFeedback" class="hidden rounded-2xl p-4 text-sm sm:text-base font-bold border-2"></div>
+        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 text-sm text-emerald-900 font-semibold">
+          <strong>Catatan untuk Guru:</strong> Gunakan tautan embed YouTube (format <code>https://www.youtube.com/embed/ID_VIDEO</code>) agar video dapat diputar langsung di Google Chrome tanpa meninggalkan halaman ini.
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <!-- Next Question Button -->
+  <!-- ==================== SCREEN 6: KUIS ==================== -->
+  <section id="screen-kuis" class="screen bg-menu-batik items-center px-4 py-16">
+    <div class="w-full max-w-2xl flex flex-col gap-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button type="button" onclick="goWithSound('screen-menu')"
+          class="btn-back-pill bg-gradient-to-b from-yellow-300 to-amber-400 border-2 border-white text-[#78350f] font-bold px-5 py-2 rounded-full cursor-pointer">
+          &larr; Menu Utama
+        </button>
+        <div class="bg-sky-500 border-4 border-white text-white font-bold text-lg sm:text-xl px-6 py-2 rounded-full shadow-md">
+          ❓ KUIS INTERAKTIF
+        </div>
+      </div>
+
+      <!-- Area Soal -->
+      <div id="quizBox" class="bg-white border-4 border-sky-500 rounded-3xl p-5 sm:p-7 shadow-xl space-y-4">
+        <div>
+          <div class="flex justify-between text-sm font-bold text-sky-800 mb-1">
+            <span id="quizLabel">Soal 1 / 5</span>
+            <span id="quizLiveScore">Skor: 0</span>
+          </div>
+          <div class="w-full h-3 bg-sky-100 rounded-full overflow-hidden">
+            <div id="quizBar" class="h-full bg-sky-500 rounded-full progress-fill" style="width: 20%;"></div>
+          </div>
+        </div>
+
+        <h3 id="quizQuestion" class="text-lg sm:text-xl font-bold text-slate-800"></h3>
+        <div id="quizOptions" class="grid grid-cols-1 gap-2.5"></div>
+        <div id="quizFeedback" class="hidden rounded-2xl p-3.5 text-sm font-bold border-2"></div>
+
         <div class="flex justify-end">
-          <button id="quizNextBtn" onclick="nextQuizQuestion()"
-            class="hidden cursor-pointer bg-sky-500 hover:bg-sky-600 text-white font-display font-bold px-6 py-2.5 rounded-full shadow-lg transition">
-            Lanjut Soal Berikutnya &rarr;
+          <button type="button" id="quizNextBtn" onclick="nextQuestion()"
+            class="hidden bg-sky-500 hover:bg-sky-600 text-white font-bold px-6 py-2.5 rounded-full shadow cursor-pointer">
+            Lanjut &rarr;
           </button>
         </div>
       </div>
 
-      <!-- Quiz Final Score Card -->
-      <div id="quizResultCard" class="hidden bg-white border-4 border-sky-500 rounded-3xl p-6 sm:p-10 shadow-xl text-center space-y-5">
-        <div class="text-6xl bounce-soft" id="resultEmoji">🏆</div>
-        <h3 class="font-display text-2xl sm:text-4xl font-bold text-sky-800">Kuis Selesai!</h3>
-        <div id="resultStars" class="text-3xl sm:text-4xl tracking-widest">⭐⭐⭐⭐⭐</div>
-        <div class="inline-block bg-sky-50 border-4 border-sky-300 rounded-3xl px-8 py-4">
-          <p class="text-xs sm:text-sm font-bold text-sky-700 uppercase">Skor Akhirmu</p>
-          <p id="resultScore" class="font-display text-4xl sm:text-6xl font-bold text-blue-700">100/100</p>
+      <!-- Area Skor Akhir -->
+      <div id="quizResult" class="hidden bg-white border-4 border-sky-500 rounded-3xl p-7 shadow-xl text-center space-y-4">
+        <div id="resEmoji" class="text-5xl">🏆</div>
+        <h3 class="text-2xl sm:text-3xl font-bold text-sky-800">Kuis Selesai!</h3>
+        <div class="inline-block bg-sky-50 border-4 border-sky-300 rounded-2xl px-8 py-3">
+          <p class="text-xs font-bold text-sky-700 uppercase">Skor Akhir</p>
+          <p id="resScore" class="text-4xl font-bold text-blue-700">100/100</p>
         </div>
-        <p id="resultMessage" class="text-base sm:text-lg font-bold text-slate-700 max-w-md mx-auto"></p>
-
+        <p id="resMsg" class="text-slate-700 font-semibold"></p>
         <div class="flex flex-wrap justify-center gap-3 pt-2">
-          <button onclick="resetQuiz()"
-            class="cursor-pointer bg-amber-400 hover:bg-amber-500 text-[#78350f] font-display font-bold px-6 py-3 rounded-full shadow-lg transition">
+          <button type="button" onclick="resetQuiz()"
+            class="bg-amber-400 hover:bg-amber-500 text-[#78350f] font-bold px-6 py-2.5 rounded-full shadow cursor-pointer">
             🔄 Ulangi Kuis
           </button>
-          <button onclick="goToView('menu')"
-            class="cursor-pointer bg-sky-500 hover:bg-sky-600 text-white font-display font-bold px-6 py-3 rounded-full shadow-lg transition">
-            🏠 Kembali ke Menu
+          <button type="button" onclick="goWithSound('screen-menu')"
+            class="bg-sky-500 hover:bg-sky-600 text-white font-bold px-6 py-2.5 rounded-full shadow cursor-pointer">
+            Menu Utama
           </button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <!-- ==================== SCREEN 7: PANEL ADMIN ==================== -->
+  <section id="screen-admin" class="screen bg-menu-batik items-center px-4 py-16">
+    <div class="w-full max-w-4xl flex flex-col gap-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button type="button" onclick="goWithSound('screen-home')"
+          class="btn-back-pill bg-gradient-to-b from-yellow-300 to-amber-400 border-2 border-white text-[#78350f] font-bold px-5 py-2 rounded-full cursor-pointer">
+          &larr; Kembali ke Beranda
+        </button>
+        <div class="bg-slate-800 border-4 border-white text-white font-bold text-lg sm:text-xl px-6 py-2 rounded-full shadow-md">
+          🔒 PANEL ADMIN
+        </div>
+      </div>
+
+      <!-- Ringkasan & Tombol Aksi -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white border-4 border-sky-400 rounded-3xl p-5 shadow-lg flex items-center justify-between">
+          <div>
+            <p class="text-xs font-bold text-sky-700 uppercase tracking-wide">Total Pengunjung</p>
+            <p id="adminTotalVisitors" class="text-4xl font-bold text-[#1e4b8f] mt-1">0</p>
+          </div>
+          <div class="text-4xl">👥</div>
+        </div>
+        <div class="sm:col-span-2 bg-white border-4 border-slate-200 rounded-3xl p-5 shadow-lg flex flex-wrap items-center justify-between gap-3">
+          <div class="text-sm font-semibold text-slate-600">
+            Data tersimpan secara lokal di browser perangkat ini (<code class="bg-slate-100 px-1.5 py-0.5 rounded">localStorage</code>).
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="exportVisitorsCSV()"
+              class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm px-4 py-2.5 rounded-full shadow cursor-pointer">
+              📥 Export CSV
+            </button>
+            <button type="button" onclick="openConfirmClear()"
+              class="bg-red-500 hover:bg-red-600 text-white font-bold text-sm px-4 py-2.5 rounded-full shadow cursor-pointer">
+              🗑️ Hapus Riwayat
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabel Daftar Pengunjung -->
+      <div class="bg-white border-4 border-sky-400 rounded-3xl p-4 sm:p-6 shadow-xl overflow-hidden">
+        <h3 class="text-lg font-bold text-[#1e4b8f] mb-4">📋 Daftar Pengunjung Web</h3>
+        <div id="adminEmptyState" class="hidden text-center py-10 text-slate-500 font-semibold">
+          <div class="text-5xl mb-3">📭</div>
+          <p>Belum ada data pengunjung yang tercatat.</p>
+          <p class="text-xs text-slate-400 mt-1">Pengunjung akan muncul di sini setelah mengisi form saat klik START.</p>
+        </div>
+        <div id="adminTableWrap" class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-sky-50 text-sky-900 border-b-2 border-sky-200">
+                <th class="py-3 px-3 font-bold rounded-tl-xl">No</th>
+                <th class="py-3 px-3 font-bold">Nama</th>
+                <th class="py-3 px-3 font-bold">Kelas / Asal Sekolah</th>
+                <th class="py-3 px-3 font-bold rounded-tr-xl">Waktu Akses</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody" class="divide-y divide-slate-100 text-slate-700 font-semibold">
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MODAL 1: FORM PENGUNJUNG ==================== -->
+  <div id="modalVisitor" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalVisitorTitle">
+    <div class="bg-white border-4 border-amber-400 rounded-3xl p-6 w-full max-w-md shadow-2xl relative">
+      <button type="button" onclick="closeModal('modalVisitor')" aria-label="Tutup"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center cursor-pointer">
+        ✕
+      </button>
+      <div class="text-center mb-5">
+        <div class="text-4xl mb-1">👋</div>
+        <h3 id="modalVisitorTitle" class="text-2xl font-bold text-[#1e4b8f]">Selamat Datang!</h3>
+        <p class="text-sm text-slate-600 font-semibold mt-1">Isi data singkat sebelum mulai belajar.</p>
+      </div>
+      <form id="visitorForm" onsubmit="submitVisitorForm(event)" class="space-y-4">
+        <div>
+          <label for="visitorName" class="block text-sm font-bold text-slate-700 mb-1">Nama Lengkap *</label>
+          <input type="text" id="visitorName" required placeholder="Contoh: Budi Santoso"
+            class="w-full border-2 border-sky-200 focus:border-sky-500 outline-none rounded-2xl px-4 py-2.5 text-sm font-semibold text-slate-800" />
+        </div>
+        <div>
+          <label for="visitorSchool" class="block text-sm font-bold text-slate-700 mb-1">Kelas / Asal Sekolah *</label>
+          <input type="text" id="visitorSchool" required placeholder="Contoh: Kelas 5A - SDN Harapan"
+            class="w-full border-2 border-sky-200 focus:border-sky-500 outline-none rounded-2xl px-4 py-2.5 text-sm font-semibold text-slate-800" />
+        </div>
+        <p id="visitorError" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+        <div class="flex flex-col gap-2 pt-1">
+          <button type="submit"
+            class="w-full bg-gradient-to-b from-amber-300 to-amber-500 hover:from-amber-400 hover:to-amber-600 text-[#78350f] font-bold py-3 rounded-full shadow-md cursor-pointer">
+            🚀 Masuk &amp; Mulai
+          </button>
+          <button type="button" onclick="enterGuestMode()"
+            class="w-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm py-2.5 rounded-full cursor-pointer">
+            Lewati (Mode Tamu)
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: LOGIN ADMIN ==================== -->
+  <div id="modalAdmin" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalAdminTitle">
+    <div class="bg-white border-4 border-sky-500 rounded-3xl p-6 w-full max-w-sm shadow-2xl relative">
+      <button type="button" onclick="closeModal('modalAdmin')" aria-label="Tutup"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center cursor-pointer">
+        ✕
+      </button>
+      <div class="text-center mb-5">
+        <div class="text-4xl mb-1">🔒</div>
+        <h3 id="modalAdminTitle" class="text-2xl font-bold text-[#1e4b8f]">Login Admin</h3>
+        <p class="text-xs text-slate-500 font-semibold mt-1">Masukkan PIN untuk melihat daftar pengunjung.<br /><span class="text-amber-700">(PIN default: 1234)</span></p>
+      </div>
+      <form onsubmit="submitAdminLogin(event)" class="space-y-4">
+        <div>
+          <label for="adminPinInput" class="block text-sm font-bold text-slate-700 mb-1">PIN Admin</label>
+          <input type="password" id="adminPinInput" inputmode="numeric" maxlength="10" placeholder="PIN default: 1234"
+            class="w-full border-2 border-sky-200 focus:border-sky-500 outline-none rounded-2xl px-4 py-2.5 text-center text-lg tracking-widest font-bold text-slate-800" />
+        </div>
+        <p id="adminPinError" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2 text-center"></p>
+        <button type="submit"
+          class="w-full bg-sky-500 hover:bg-sky-600 text-white font-bold py-3 rounded-full shadow-md cursor-pointer">
+          Masuk Panel Admin
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: KONFIRMASI HAPUS RIWAYAT ==================== -->
+  <div id="modalConfirmClear" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalClearTitle">
+    <div class="bg-white border-4 border-red-400 rounded-3xl p-6 w-full max-w-sm shadow-2xl text-center space-y-4">
+      <div class="text-4xl">⚠️</div>
+      <h3 id="modalClearTitle" class="text-xl font-bold text-red-700">Hapus Semua Riwayat?</h3>
+      <p class="text-sm text-slate-600 font-semibold">Semua data pengunjung di browser ini akan dihapus permanen dan tidak bisa dikembalikan.</p>
+      <div class="flex justify-center gap-3 pt-2">
+        <button type="button" onclick="closeModal('modalConfirmClear')"
+          class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-5 py-2.5 rounded-full cursor-pointer">
+          Batal
+        </button>
+        <button type="button" onclick="confirmClearVisitors()"
+          class="bg-red-500 hover:bg-red-600 text-white font-bold px-5 py-2.5 rounded-full shadow cursor-pointer">
+          Ya, Hapus
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT AMAN (Try/Catch) ==================== -->
   <script>
-    // ---------- Soft UI Sound Effects (Web Audio API) ----------
-    let soundEnabled = true;
-    let audioCtx = null;
-
-    function playTone(freq = 520, duration = 0.08, type = 'sine', volume = 0.08) {
-      if (!soundEnabled) return;
+    // --- Navigasi Layar Aman ---
+    function showScreen(id) {
       try {
-        if (!audioCtx) {
-          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        var screens = document.querySelectorAll('.screen');
+        for (var i = 0; i < screens.length; i++) {
+          screens[i].classList.remove('active');
         }
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(volume, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + duration);
-      } catch (e) {
-        // Ignore audio errors on restricted devices
-      }
-    }
-
-    function playClickSound() {
-      playTone(580, 0.07, 'triangle', 0.09);
-    }
-
-    function playSuccessSound() {
-      playTone(523.25, 0.1, 'sine', 0.09);
-      setTimeout(() => playTone(659.25, 0.12, 'sine', 0.09), 90);
-      setTimeout(() => playTone(783.99, 0.18, 'sine', 0.1), 180);
-    }
-
-    function playWrongSound() {
-      playTone(260, 0.14, 'sawtooth', 0.06);
-      setTimeout(() => playTone(210, 0.2, 'sawtooth', 0.06), 110);
-    }
-
-    function toggleSound() {
-      soundEnabled = !soundEnabled;
-      document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
-      const label = document.getElementById('soundLabel');
-      if (label) label.textContent = soundEnabled ? 'Suara: ON' : 'Suara: OFF';
-      if (soundEnabled) playClickSound();
-    }
-
-    // ---------- Browser Fullscreen Toggle (Fullscreen API) ----------
-    function toggleFullscreen() {
-      playClickSound();
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen().catch(() => {});
-      } else {
-        document.exitFullscreen().catch(() => {});
-      }
-    }
-
-    document.addEventListener('fullscreenchange', () => {
-      const isFs = !!document.fullscreenElement;
-      const enterIcon = document.getElementById('fsIconEnter');
-      const exitIcon = document.getElementById('fsIconExit');
-      const label = document.getElementById('fsLabel');
-      if (enterIcon && exitIcon) {
-        enterIcon.classList.toggle('hidden', isFs);
-        exitIcon.classList.toggle('hidden', !isFs);
-      }
-      if (label) {
-        label.textContent = isFs ? 'Keluar' : 'Layar Penuh';
-      }
-    });
-
-    // ---------- Single Page App Navigation ----------
-    let currentView = 'home';
-
-    function goToView(viewName) {
-      playClickSound();
-      if (videoTimer && viewName !== 'video') {
-        stopVideoSimulation();
-      }
-
-      const oldEl = document.getElementById(`view-${currentView}`);
-      const newEl = document.getElementById(`view-${viewName}`);
-      if (!newEl || currentView === viewName) return;
-
-      oldEl.classList.remove('visible');
-      setTimeout(() => {
-        oldEl.classList.remove('active');
-        newEl.classList.add('active');
-        // Force reflow
-        void newEl.offsetWidth;
-        newEl.classList.add('visible');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        currentView = viewName;
-
-        if (viewName === 'kuis' && !quizInitialized) {
+        var target = document.getElementById(id);
+        if (target) {
+          target.classList.add('active');
+          window.scrollTo(0, 0);
+        }
+        if (id === 'screen-kuis' && !quizReady) {
           initQuiz();
         }
-      }, 220);
+        if (id === 'screen-admin') {
+          renderAdminPanel();
+        }
+      } catch (err) {
+        console.warn('Navigasi error:', err);
+      }
     }
 
-    // ---------- MATERI Slides ----------
-    const materiSlides = [
+    function goWithSound(id) {
+      playSfx(580, 0.07, 'triangle', 0.08);
+      showScreen(id);
+    }
+
+    // --- Pengelolaan Modal & Data Pengunjung (Offline LocalStorage) ---
+    var VISITORS_KEY = 'gr_visitors_log';
+    var ADMIN_PIN = '1234';
+    var currentVisitorName = '';
+
+    function closeModal(id) {
+      try {
+        var el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+      } catch (err) {}
+    }
+
+    function openVisitorModal() {
+      try {
+        playSfx(580, 0.07, 'triangle', 0.08);
+        var errEl = document.getElementById('visitorError');
+        if (errEl) {
+          errEl.classList.add('hidden');
+          errEl.textContent = '';
+        }
+        document.getElementById('modalVisitor').classList.add('open');
+        setTimeout(function () {
+          var input = document.getElementById('visitorName');
+          if (input) input.focus();
+        }, 100);
+      } catch (err) {
+        showScreen('screen-menu');
+      }
+    }
+
+    function getVisitors() {
+      try {
+        var raw = localStorage.getItem(VISITORS_KEY);
+        var parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function saveVisitors(list) {
+      try {
+        localStorage.setItem(VISITORS_KEY, JSON.stringify(list));
+      } catch (err) {
+        console.warn('Gagal menyimpan localStorage:', err);
+      }
+    }
+
+    function formatIndonesianTimestamp(date) {
+      try {
+        return date.toLocaleString('id-ID', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        }) + ' WIB';
+      } catch (err) {
+        return date.toString();
+      }
+    }
+
+    function updateGreeting() {
+      try {
+        var el = document.getElementById('visitorGreeting');
+        if (!el) return;
+        if (currentVisitorName) {
+          el.textContent = 'Halo, ' + currentVisitorName + ' 👋';
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      } catch (err) {}
+    }
+
+    function submitVisitorForm(e) {
+      try {
+        e.preventDefault();
+        var nameInput = document.getElementById('visitorName');
+        var schoolInput = document.getElementById('visitorSchool');
+        var errEl = document.getElementById('visitorError');
+        var name = (nameInput.value || '').trim();
+        var school = (schoolInput.value || '').trim();
+
+        if (!name || !school) {
+          errEl.textContent = 'Mohon isi Nama Lengkap dan Kelas / Asal Sekolah.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        var list = getVisitors();
+        list.push({
+          id: Date.now(),
+          name: name,
+          school: school,
+          timestamp: formatIndonesianTimestamp(new Date())
+        });
+        saveVisitors(list);
+
+        currentVisitorName = name;
+        updateGreeting();
+        nameInput.value = '';
+        schoolInput.value = '';
+        errEl.classList.add('hidden');
+        closeModal('modalVisitor');
+        goWithSound('screen-menu');
+      } catch (err) {
+        console.warn('Submit visitor error:', err);
+        closeModal('modalVisitor');
+        showScreen('screen-menu');
+      }
+    }
+
+    function enterGuestMode() {
+      try {
+        currentVisitorName = '';
+        updateGreeting();
+        closeModal('modalVisitor');
+        goWithSound('screen-menu');
+      } catch (err) {}
+    }
+
+    // --- Login & Panel Admin ---
+    function openAdminModal() {
+      try {
+        playSfx(520, 0.06, 'sine', 0.06);
+        var pinInput = document.getElementById('adminPinInput');
+        var errEl = document.getElementById('adminPinError');
+        if (pinInput) pinInput.value = '';
+        if (errEl) {
+          errEl.classList.add('hidden');
+          errEl.textContent = '';
+        }
+        document.getElementById('modalAdmin').classList.add('open');
+        setTimeout(function () {
+          if (pinInput) pinInput.focus();
+        }, 100);
+      } catch (err) {}
+    }
+
+    function submitAdminLogin(e) {
+      try {
+        e.preventDefault();
+        var pinInput = document.getElementById('adminPinInput');
+        var errEl = document.getElementById('adminPinError');
+        var entered = (pinInput.value || '').trim();
+
+        if (entered === ADMIN_PIN) {
+          playSfx(784, 0.12, 'sine', 0.08);
+          closeModal('modalAdmin');
+          showScreen('screen-admin');
+        } else {
+          playSfx(240, 0.16, 'sawtooth', 0.05);
+          errEl.textContent = 'PIN salah! Silakan coba lagi (default: 1234).';
+          errEl.classList.remove('hidden');
+        }
+      } catch (err) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderAdminPanel() {
+      try {
+        var list = getVisitors().slice().reverse(); // Terbaru di atas
+        var totalEl = document.getElementById('adminTotalVisitors');
+        var emptyEl = document.getElementById('adminEmptyState');
+        var wrapEl = document.getElementById('adminTableWrap');
+        var tbody = document.getElementById('adminTableBody');
+
+        if (totalEl) totalEl.textContent = String(list.length);
+
+        if (list.length === 0) {
+          emptyEl.classList.remove('hidden');
+          wrapEl.classList.add('hidden');
+          tbody.innerHTML = '';
+          return;
+        }
+
+        emptyEl.classList.add('hidden');
+        wrapEl.classList.remove('hidden');
+        tbody.innerHTML = list.map(function (v, idx) {
+          return '<tr class="hover:bg-sky-50/60">' +
+            '<td class="py-3 px-3">' + (idx + 1) + '</td>' +
+            '<td class="py-3 px-3 font-bold text-slate-800">' + escapeHtml(v.name) + '</td>' +
+            '<td class="py-3 px-3">' + escapeHtml(v.school) + '</td>' +
+            '<td class="py-3 px-3 text-xs sm:text-sm text-slate-500 whitespace-nowrap">' + escapeHtml(v.timestamp) + '</td>' +
+            '</tr>';
+        }).join('');
+      } catch (err) {
+        console.warn('Render admin error:', err);
+      }
+    }
+
+    function exportVisitorsCSV() {
+      try {
+        var list = getVisitors().slice().reverse();
+        if (list.length === 0) {
+          playSfx(240, 0.14, 'sawtooth', 0.05);
+          return;
+        }
+        playSfx(620, 0.08, 'triangle', 0.07);
+        var csv = 'No,Nama,Kelas/Asal Sekolah,Waktu Akses\n';
+        list.forEach(function (v, idx) {
+          var row = [
+            idx + 1,
+            '"' + String(v.name || '').replace(/"/g, '""') + '"',
+            '"' + String(v.school || '').replace(/"/g, '""') + '"',
+            '"' + String(v.timestamp || '').replace(/"/g, '""') + '"'
+          ];
+          csv += row.join(',') + '\n';
+        });
+        var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'daftar-pengunjung-gotong-royong.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      } catch (err) {
+        console.warn('Export CSV error:', err);
+      }
+    }
+
+    function openConfirmClear() {
+      try {
+        playSfx(420, 0.07, 'triangle', 0.06);
+        document.getElementById('modalConfirmClear').classList.add('open');
+      } catch (err) {}
+    }
+
+    function confirmClearVisitors() {
+      try {
+        localStorage.removeItem(VISITORS_KEY);
+        closeModal('modalConfirmClear');
+        playSfx(520, 0.08, 'sine', 0.07);
+        renderAdminPanel();
+      } catch (err) {}
+    }
+
+    // --- Audio Context & SFX ---
+    var audioCtx = null;
+    var sfxOn = true;
+    var musicOn = false;
+    var musicTimer = null;
+    var musicIdx = 0;
+
+    function getAudioCtx() {
+      try {
+        if (!audioCtx) {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(function () {});
+        }
+        return audioCtx;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function playSfx(freq, duration, type, vol) {
+      if (!sfxOn) return;
+      try {
+        var ctx = getAudioCtx();
+        if (!ctx) return;
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.setValueAtTime(freq || 520, ctx.currentTime);
+        gain.gain.setValueAtTime(vol || 0.07, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (duration || 0.08));
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + (duration || 0.08));
+      } catch (err) {
+        // Abaikan jika browser memblokir audio
+      }
+    }
+
+    function toggleSfx() {
+      try {
+        sfxOn = !sfxOn;
+        var btn = document.getElementById('btnSfx');
+        var icon = document.getElementById('sfxIcon');
+        var text = document.getElementById('sfxText');
+        if (sfxOn) {
+          btn.classList.add('is-on');
+          icon.textContent = '🔊';
+          if (text) text.textContent = 'SFX: ON';
+          playSfx(600, 0.07, 'triangle', 0.08);
+        } else {
+          btn.classList.remove('is-on');
+          icon.textContent = '🔇';
+          if (text) text.textContent = 'SFX: OFF';
+        }
+      } catch (err) {}
+    }
+
+    // --- Musik Latar Ceria (Web Audio API Loop) ---
+    var melody = [
+      523.25, 659.25, 783.99, 659.25,
+      698.46, 880.00, 783.99, 0,
+      659.25, 587.33, 523.25, 587.33,
+      659.25, 523.25, 523.25, 0
+    ];
+
+    function playNote(freq) {
+      if (!freq || !musicOn) return;
+      try {
+        var ctx = getAudioCtx();
+        if (!ctx) return;
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(0.03, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0008, ctx.currentTime + 0.34);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.36);
+      } catch (err) {}
+    }
+
+    function toggleMusic() {
+      try {
+        musicOn = !musicOn;
+        var btn = document.getElementById('btnMusic');
+        var icon = document.getElementById('musicIcon');
+        var text = document.getElementById('musicText');
+
+        if (musicOn) {
+          btn.classList.add('is-on');
+          icon.classList.add('music-anim');
+          if (text) text.textContent = 'Musik: ON';
+          musicIdx = 0;
+          playNote(melody[musicIdx]);
+          musicIdx = (musicIdx + 1) % melody.length;
+          musicTimer = setInterval(function () {
+            playNote(melody[musicIdx]);
+            musicIdx = (musicIdx + 1) % melody.length;
+          }, 390);
+        } else {
+          if (musicTimer) clearInterval(musicTimer);
+          musicTimer = null;
+          btn.classList.remove('is-on');
+          icon.classList.remove('music-anim');
+          if (text) text.textContent = 'Musik: OFF';
+        }
+      } catch (err) {}
+    }
+
+    // --- Layar Penuh (Fullscreen API) ---
+    function toggleFullscreen() {
+      try {
+        playSfx(520, 0.06, 'sine', 0.06);
+        if (!document.fullscreenElement) {
+          if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().catch(function () {});
+          }
+        } else if (document.exitFullscreen) {
+          document.exitFullscreen().catch(function () {});
+        }
+      } catch (err) {}
+    }
+
+    // --- Materi Interaktif ---
+    var materiData = [
       {
         tab: '1. Pengertian',
-        emoji: '🤝',
-        title: 'Apa Itu Gotong Royong?',
-        color: 'bg-amber-50 border-amber-200 text-amber-900',
-        body: `
-          <p class="text-sm sm:text-base font-semibold text-slate-700 leading-relaxed">
-            <strong>Gotong royong</strong> adalah kegiatan bekerja bersama-sama secara sukarela untuk mencapai tujuan bersama. Dalam budaya Indonesia, gotong royong sudah menjadi ciri khas bangsa yang sangat berharga!
-          </p>
-          <div class="bg-amber-100/80 border-l-4 border-amber-500 p-4 rounded-xl text-sm sm:text-base font-bold text-amber-900">
-            "Berat sama dipikul, ringan sama dijinjing." — Semakin banyak yang membantu, pekerjaan berat akan terasa jauh lebih ringan!
-          </div>
-        `
+        title: '🤝 Pengertian Gotong Royong',
+        html: '<p class="text-slate-700 font-semibold leading-relaxed"><strong>Gotong royong</strong> adalah kegiatan bekerja bersama-sama secara sukarela untuk mencapai tujuan bersama. Nilai ini merupakan ciri khas bangsa Indonesia yang harus terus kita jaga.</p>' +
+              '<div class="bg-amber-50 border-l-4 border-amber-500 p-3.5 rounded-xl font-bold text-amber-900 text-sm">“Berat sama dipikul, ringan sama dijinjing.”</div>'
       },
       {
         tab: '2. Manfaat',
-        emoji: '✨',
-        title: 'Manfaat Gotong Royong bagi Persatuan',
-        color: 'bg-sky-50 border-sky-200 text-sky-900',
-        body: `
-          <ul class="space-y-2.5 text-sm sm:text-base font-bold text-slate-700">
-            <li class="flex items-center gap-2.5 bg-sky-50 p-3 rounded-xl border border-sky-200"><span>⚡</span> Pekerjaan cepat selesai dan terasa lebih ringan.</li>
-            <li class="flex items-center gap-2.5 bg-sky-50 p-3 rounded-xl border border-sky-200"><span>❤️</span> Mempererat tali persaudaraan dan kerukunan antar sesama.</li>
-            <li class="flex items-center gap-2.5 bg-sky-50 p-3 rounded-xl border border-sky-200"><span>🇮🇩</span> Menjaga persatuan dan kesatuan di tengah keberagaman.</li>
-            <li class="flex items-center gap-2.5 bg-sky-50 p-3 rounded-xl border border-sky-200"><span>😊</span> Menumbuhkan rasa peduli, tolong-menolong, dan kebersamaan.</li>
-          </ul>
-        `
+        title: '✨ Manfaat Menjaga Persatuan',
+        html: '<ul class="space-y-2 text-slate-700 font-semibold text-sm sm:text-base">' +
+              '<li class="bg-sky-50 border border-sky-200 p-3 rounded-xl">⚡ Pekerjaan menjadi lebih cepat selesai dan terasa ringan.</li>' +
+              '<li class="bg-sky-50 border border-sky-200 p-3 rounded-xl">❤️ Mempererat tali persaudaraan dan kerukunan.</li>' +
+              '<li class="bg-sky-50 border border-sky-200 p-3 rounded-xl">🇮🇩 Menjaga persatuan dan kesatuan di tengah keberagaman.</li>' +
+              '</ul>'
       },
       {
-        tab: '3. Di Sekolah',
-        emoji: '🏫',
-        title: 'Contoh Gotong Royong di Sekolah',
-        color: 'bg-emerald-50 border-emerald-200 text-emerald-900',
-        body: `
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 text-center">
-              <div class="text-4xl mb-2">🧹</div>
-              <h4 class="font-display font-bold text-emerald-800">Piket Kelas</h4>
-              <p class="text-xs sm:text-sm font-semibold text-slate-600 mt-1">Menyapu, menghapus papan tulis, dan merapikan meja bersama.</p>
-            </div>
-            <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 text-center">
-              <div class="text-4xl mb-2">🌱</div>
-              <h4 class="font-display font-bold text-emerald-800">Kerja Bakti</h4>
-              <p class="text-xs sm:text-sm font-semibold text-slate-600 mt-1">Membersihkan halaman sekolah dan menyiram tanaman bersama.</p>
-            </div>
-            <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 text-center">
-              <div class="text-4xl mb-2">📚</div>
-              <h4 class="font-display font-bold text-emerald-800">Belajar Kelompok</h4>
-              <p class="text-xs sm:text-sm font-semibold text-slate-600 mt-1">Saling berdiskusi dan membantu teman yang belum paham materi.</p>
-            </div>
-          </div>
-        `
-      },
-      {
-        tab: '4. Rumah & Masyarakat',
-        emoji: '🏡',
-        title: 'Contoh di Rumah & Masyarakat',
-        color: 'bg-rose-50 border-rose-200 text-rose-900',
-        body: `
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-4">
-              <h4 class="font-display font-bold text-rose-800 text-lg mb-2 flex items-center gap-2"><span>🏠</span> Di Rumah</h4>
-              <ul class="space-y-1.5 text-sm font-semibold text-slate-700 list-disc list-inside">
-                <li>Membantu orang tua membereskan rumah.</li>
-                <li>Merapikan mainan bersama adik atau kakak.</li>
-                <li>Bekerja sama menyiapkan makan malam keluarga.</li>
-              </ul>
-            </div>
-            <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4">
-              <h4 class="font-display font-bold text-indigo-800 text-lg mb-2 flex items-center gap-2"><span>🏘️</span> Di Masyarakat</h4>
-              <ul class="space-y-1.5 text-sm font-semibold text-slate-700 list-disc list-inside">
-                <li>Kerja bakti membersihkan selokan desa.</li>
-                <li>Membantu tetangga yang terkena musibah.</li>
-                <li>Menyiapkan acara perayaan 17 Agustus bersama.</li>
-              </ul>
-            </div>
-          </div>
-        `
+        tab: '3. Contoh Penerapan',
+        title: '🏫 Contoh di Sekolah, Rumah & Masyarakat',
+        html: '<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">' +
+              '<div class="bg-emerald-50 border border-emerald-200 p-3 rounded-xl"><h4 class="font-bold text-emerald-800 mb-1">Di Sekolah</h4><p class="font-semibold text-slate-600">Piket kelas bersama, kerja bakti halaman, dan diskusi kelompok.</p></div>' +
+              '<div class="bg-rose-50 border border-rose-200 p-3 rounded-xl"><h4 class="font-bold text-rose-800 mb-1">Di Rumah</h4><p class="font-semibold text-slate-600">Membantu orang tua membereskan rumah dan merapikan mainan bersama.</p></div>' +
+              '<div class="bg-indigo-50 border border-indigo-200 p-3 rounded-xl"><h4 class="font-bold text-indigo-800 mb-1">Di Masyarakat</h4><p class="font-semibold text-slate-600">Kerja bakti membersihkan selokan dan membantu tetangga.</p></div>' +
+              '</div>'
       }
     ];
-
-    let materiIndex = 0;
+    var materiIdx = 0;
 
     function renderMateri() {
-      const slide = materiSlides[materiIndex];
-      const tabsEl = document.getElementById('materiTabs');
-      tabsEl.innerHTML = materiSlides.map((s, idx) => `
-        <button onclick="selectMateriSlide(${idx})"
-          class="cursor-pointer text-xs sm:text-sm font-display font-bold px-3.5 py-1.5 rounded-full border-2 transition ${
-            idx === materiIndex
-              ? 'bg-amber-400 border-white text-[#78350f] shadow-md scale-105'
-              : 'bg-white border-amber-200 text-amber-800 hover:bg-amber-50'
-          }">
-          ${s.tab}
-        </button>
-      `).join('');
+      var tabs = document.getElementById('materiTabs');
+      var body = document.getElementById('materiBody');
+      if (!tabs || !body) return;
 
-      document.getElementById('materiContent').innerHTML = `
-        <div class="flex items-center gap-3 pb-2">
-          <div class="text-4xl sm:text-5xl">${slide.emoji}</div>
-          <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-800">${slide.title}</h3>
-        </div>
-        ${slide.body}
-      `;
+      tabs.innerHTML = materiData.map(function (m, i) {
+        var active = i === materiIdx;
+        return '<button type="button" onclick="selectMateri(' + i + ')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold border-2 cursor-pointer ' +
+          (active ? 'bg-amber-400 border-white text-[#78350f] shadow' : 'bg-white border-amber-200 text-amber-800') + '">' +
+          m.tab + '</button>';
+      }).join('');
 
-      document.getElementById('materiCounter').textContent = `Halaman ${materiIndex + 1} / ${materiSlides.length}`;
-      document.getElementById('materiPrevBtn').disabled = materiIndex === 0;
-      document.getElementById('materiNextBtn').disabled = materiIndex === materiSlides.length - 1;
+      var item = materiData[materiIdx];
+      body.innerHTML = '<h3 class="text-xl font-bold text-slate-800">' + item.title + '</h3>' + item.html;
+      document.getElementById('materiCounter').textContent = (materiIdx + 1) + ' / ' + materiData.length;
+      document.getElementById('materiPrev').disabled = materiIdx === 0;
+      document.getElementById('materiNext').disabled = materiIdx === materiData.length - 1;
     }
 
-    function selectMateriSlide(idx) {
-      playClickSound();
-      materiIndex = idx;
+    function selectMateri(i) {
+      playSfx(560, 0.06, 'triangle', 0.07);
+      materiIdx = i;
       renderMateri();
     }
 
-    function changeMateriSlide(delta) {
-      const next = materiIndex + delta;
-      if (next >= 0 && next < materiSlides.length) {
-        playClickSound();
-        materiIndex = next;
-        renderMateri();
+    function moveMateri(delta) {
+      var next = materiIdx + delta;
+      if (next >= 0 && next < materiData.length) {
+        selectMateri(next);
       }
     }
 
-    // ---------- VIDEO Simulation ----------
-    const videoScenes = [
-      { emoji: '🧹🤝🏫', text: 'Adegan 1: Siswa kelas 5 bergotong royong membersihkan kelas sebelum bel masuk.' },
-      { emoji: '🗑️🌿✨', text: 'Adegan 2: Halaman sekolah menjadi bersih, rapi, dan nyaman untuk belajar.' },
-      { emoji: '🏘️💪❤️', text: 'Adegan 3: Di lingkungan rumah, warga bekerja bakti membersihkan selokan bersama.' },
-      { emoji: '🇮🇩🎉🌟', text: 'Adegan 4: Dengan gotong royong, persatuan bangsa Indonesia semakin kuat!' }
-    ];
-    let videoTimer = null;
-    let videoSceneIdx = 0;
-
-    function updateVideoScene() {
-      const sc = videoScenes[videoSceneIdx];
-      document.getElementById('videoSceneEmoji').textContent = sc.emoji;
-      document.getElementById('videoSceneText').textContent = sc.text;
-      document.getElementById('videoProgress').style.width = `${((videoSceneIdx + 1) / videoScenes.length) * 100}%`;
-      document.getElementById('videoTimeText').textContent = `${videoSceneIdx + 1}/${videoScenes.length}`;
-    }
-
-    function toggleVideoSimulation() {
-      playClickSound();
-      const overlay = document.getElementById('videoOverlay');
-      const playing = document.getElementById('videoPlayingScene');
-
-      if (videoTimer) {
-        stopVideoSimulation();
-      } else {
-        overlay.classList.add('hidden');
-        playing.classList.remove('hidden');
-        playing.classList.add('flex');
-        videoSceneIdx = 0;
-        updateVideoScene();
-        videoTimer = setInterval(() => {
-          videoSceneIdx = (videoSceneIdx + 1) % videoScenes.length;
-          updateVideoScene();
-        }, 3200);
-      }
-    }
-
-    function stopVideoSimulation() {
-      clearInterval(videoTimer);
-      videoTimer = null;
-      const overlay = document.getElementById('videoOverlay');
-      const playing = document.getElementById('videoPlayingScene');
-      playing.classList.add('hidden');
-      playing.classList.remove('flex');
-      overlay.classList.remove('hidden');
-    }
-
-    // ---------- KUIS INTERAKTIF ----------
-    const quizQuestions = [
+    // --- Kuis Interaktif (5 Soal) ---
+    var quizData = [
       {
         q: 'Apa arti dari gotong royong?',
-        options: [
+        opts: [
           'Bekerja sendiri agar cepat selesai',
           'Bekerja bersama-sama secara sukarela untuk tujuan bersama',
-          'Menyuruh teman mengerjakan tugas kita',
+          'Menyuruh teman mengerjakan tugas',
           'Menonton orang lain bekerja'
         ],
-        answer: 1,
-        explanation: 'Gotong royong adalah bekerja bersama-sama secara sukarela demi mencapai tujuan bersama.'
+        ans: 1,
+        exp: 'Gotong royong adalah bekerja bersama secara sukarela demi tujuan bersama.'
       },
       {
-        q: 'Berikut ini yang merupakan contoh gotong royong di sekolah adalah...',
-        options: [
-          'Mencontek saat ulangan',
-          'Bermain sendiri di pojok kelas',
+        q: 'Contoh gotong royong di lingkungan sekolah adalah...',
+        opts: [
+          'Mencontek saat ujian',
           'Melaksanakan piket kelas bersama',
-          'Membuang sampah sembarangan'
+          'Membuang sampah sembarangan',
+          'Bermain sendiri di kelas'
         ],
-        answer: 2,
-        explanation: 'Piket kelas bersama adalah contoh nyata gotong royong untuk menjaga kebersihan sekolah.'
+        ans: 1,
+        exp: 'Piket kelas bersama membuat kelas bersih dan nyaman untuk belajar.'
       },
       {
         q: 'Salah satu manfaat gotong royong bagi masyarakat adalah...',
-        options: [
-          'Pekerjaan menjadi lebih berat',
-          'Menimbulkan pertengkaran antar warga',
+        opts: [
+          'Pekerjaan terasa lebih berat',
+          'Memicu pertengkaran warga',
           'Mempererat persatuan dan kerukunan',
-          'Membuat lingkungan menjadi kotor'
+          'Lingkungan menjadi kotor'
         ],
-        answer: 2,
-        explanation: 'Gotong royong mempererat tali persaudaraan, kerukunan, serta menjaga persatuan.'
+        ans: 2,
+        exp: 'Gotong royong memperkuat persaudaraan, kerukunan, dan persatuan.'
       },
       {
-        q: 'Peribahasa "Berat sama dipikul, ringan sama dijinjing" memiliki makna...',
-        options: [
-          'Semua pekerjaan harus dilakukan sendiri',
+        q: 'Peribahasa “Berat sama dipikul, ringan sama dijinjing” artinya...',
+        opts: [
           'Suka dan duka ditanggung bersama-sama',
+          'Semua tugas harus dikerjakan sendiri',
           'Bekerja hanya jika diberi upah',
-          'Tidak peduli dengan kesulitan teman'
+          'Tidak peduli kesulitan teman'
         ],
-        answer: 1,
-        explanation: 'Peribahasa ini mengajarkan kita untuk saling membantu baik saat susah maupun senang.'
+        ans: 0,
+        exp: 'Peribahasa ini mengajarkan kita saling membantu dalam susah maupun senang.'
       },
       {
-        q: 'Saat melihat tetangga sedang kesulitan membawa barang berat, sikap yang tepat adalah...',
-        options: [
-          'Segera menolong dengan ikhlas',
+        q: 'Jika melihat tetangga kesulitan membawa barang berat, sikap kita sebaiknya...',
+        opts: [
+          'Menolongnya dengan ikhlas',
           'Pura-pura tidak melihat',
-          'Menertawakannya dari jauh',
-          'Pergi meninggalkannya begitu saja'
+          'Menertawakannya',
+          'Pergi meninggalkannya'
         ],
-        answer: 0,
-        explanation: 'Menolong dengan ikhlas adalah wujud sikap gotong royong dan kepedulian sosial.'
+        ans: 0,
+        exp: 'Menolong dengan ikhlas adalah wujud nyata sikap gotong royong.'
       }
     ];
 
-    let quizInitialized = false;
-    let quizIndex = 0;
-    let quizScore = 0;
-    let quizAnswered = false;
+    var quizReady = false;
+    var qIdx = 0;
+    var qScore = 0;
+    var qAnswered = false;
 
     function initQuiz() {
-      quizInitialized = true;
+      quizReady = true;
       resetQuiz();
     }
 
     function resetQuiz() {
-      playClickSound();
-      quizIndex = 0;
-      quizScore = 0;
-      quizAnswered = false;
-      document.getElementById('quizResultCard').classList.add('hidden');
-      document.getElementById('quizCard').classList.remove('hidden');
-      renderQuizQuestion();
+      playSfx(540, 0.06, 'triangle', 0.07);
+      qIdx = 0;
+      qScore = 0;
+      qAnswered = false;
+      document.getElementById('quizResult').classList.add('hidden');
+      document.getElementById('quizBox').classList.remove('hidden');
+      renderQuestion();
     }
 
-    function renderQuizQuestion() {
-      quizAnswered = false;
-      const item = quizQuestions[quizIndex];
-      document.getElementById('quizProgressLabel').textContent = `Soal ${quizIndex + 1} / ${quizQuestions.length}`;
-      document.getElementById('quizScoreLive').textContent = `Skor: ${quizScore}`;
-      document.getElementById('quizProgressBar').style.width = `${((quizIndex + 1) / quizQuestions.length) * 100}%`;
+    function renderQuestion() {
+      qAnswered = false;
+      var item = quizData[qIdx];
+      document.getElementById('quizLabel').textContent = 'Soal ' + (qIdx + 1) + ' / ' + quizData.length;
+      document.getElementById('quizLiveScore').textContent = 'Skor: ' + qScore;
+      document.getElementById('quizBar').style.width = (((qIdx + 1) / quizData.length) * 100) + '%';
       document.getElementById('quizQuestion').textContent = item.q;
 
-      const feedback = document.getElementById('quizFeedback');
-      feedback.className = 'hidden';
-      feedback.textContent = '';
+      var fb = document.getElementById('quizFeedback');
+      fb.className = 'hidden';
+      fb.textContent = '';
 
-      const nextBtn = document.getElementById('quizNextBtn');
+      var nextBtn = document.getElementById('quizNextBtn');
       nextBtn.classList.add('hidden');
-      nextBtn.textContent = quizIndex === quizQuestions.length - 1 ? 'Lihat Hasil Skor 🏆' : 'Lanjut Soal Berikutnya →';
+      nextBtn.textContent = qIdx === quizData.length - 1 ? 'Lihat Skor 🏆' : 'Lanjut →';
 
-      const labels = ['A', 'B', 'C', 'D'];
-      document.getElementById('quizOptions').innerHTML = item.options.map((opt, idx) => `
-        <button onclick="selectQuizOption(${idx})" id="quizOpt-${idx}"
-          class="cursor-pointer w-full text-left bg-sky-50 hover:bg-sky-100 border-2 border-sky-200 rounded-2xl p-3.5 sm:p-4 font-bold text-slate-700 text-sm sm:text-base flex items-center gap-3 transition">
-          <span class="flex-shrink-0 w-8 h-8 rounded-full bg-sky-500 text-white font-display font-bold flex items-center justify-center text-sm">
-            ${labels[idx]}
-          </span>
-          <span>${opt}</span>
-        </button>
-      `).join('');
+      var labels = ['A', 'B', 'C', 'D'];
+      document.getElementById('quizOptions').innerHTML = item.opts.map(function (opt, i) {
+        return '<button type="button" id="opt-' + i + '" onclick="answerQuiz(' + i + ')" ' +
+          'class="w-full text-left bg-sky-50 hover:bg-sky-100 border-2 border-sky-200 rounded-2xl p-3.5 font-semibold text-slate-800 text-sm sm:text-base flex items-center gap-3 cursor-pointer">' +
+          '<span class="flex-shrink-0 w-8 h-8 rounded-full bg-sky-500 text-white font-bold flex items-center justify-center text-sm">' + labels[i] + '</span>' +
+          '<span>' + opt + '</span></button>';
+      }).join('');
     }
 
-    function selectQuizOption(selectedIdx) {
-      if (quizAnswered) return;
-      quizAnswered = true;
+    function answerQuiz(choice) {
+      if (qAnswered) return;
+      qAnswered = true;
+      var item = quizData[qIdx];
+      var correct = choice === item.ans;
+      var fb = document.getElementById('quizFeedback');
 
-      const item = quizQuestions[quizIndex];
-      const isCorrect = selectedIdx === item.answer;
-      const feedback = document.getElementById('quizFeedback');
-
-      // Disable all buttons and highlight
-      item.options.forEach((_, idx) => {
-        const btn = document.getElementById(`quizOpt-${idx}`);
+      for (var i = 0; i < item.opts.length; i++) {
+        var btn = document.getElementById('opt-' + i);
         btn.disabled = true;
         btn.classList.remove('hover:bg-sky-100', 'cursor-pointer');
-        if (idx === item.answer) {
-          btn.className = 'w-full text-left bg-emerald-100 border-2 border-emerald-500 rounded-2xl p-3.5 sm:p-4 font-bold text-emerald-900 text-sm sm:text-base flex items-center gap-3 transition';
-        } else if (idx === selectedIdx && !isCorrect) {
-          btn.className = 'w-full text-left bg-red-100 border-2 border-red-500 rounded-2xl p-3.5 sm:p-4 font-bold text-red-900 text-sm sm:text-base flex items-center gap-3 transition';
+        if (i === item.ans) {
+          btn.className = 'w-full text-left bg-emerald-100 border-2 border-emerald-500 rounded-2xl p-3.5 font-bold text-emerald-900 text-sm sm:text-base flex items-center gap-3';
+        } else if (i === choice && !correct) {
+          btn.className = 'w-full text-left bg-red-100 border-2 border-red-500 rounded-2xl p-3.5 font-bold text-red-900 text-sm sm:text-base flex items-center gap-3';
         } else {
           btn.classList.add('opacity-60');
         }
-      });
-
-      if (isCorrect) {
-        quizScore += 20;
-        playSuccessSound();
-        feedback.className = 'rounded-2xl p-4 text-sm sm:text-base font-bold border-2 bg-emerald-50 border-emerald-400 text-emerald-800';
-        feedback.innerHTML = `✅ <strong>Hebat! Jawabanmu Benar!</strong><br/><span class="font-semibold">${item.explanation}</span>`;
-      } else {
-        playWrongSound();
-        feedback.className = 'rounded-2xl p-4 text-sm sm:text-base font-bold border-2 bg-red-50 border-red-400 text-red-800';
-        feedback.innerHTML = `❌ <strong>Belum tepat, jangan menyerah!</strong><br/><span class="font-semibold">${item.explanation}</span>`;
       }
 
-      document.getElementById('quizScoreLive').textContent = `Skor: ${quizScore}`;
+      if (correct) {
+        qScore += 20;
+        playSfx(784, 0.14, 'sine', 0.08);
+        fb.className = 'rounded-2xl p-3.5 text-sm font-bold border-2 bg-emerald-50 border-emerald-400 text-emerald-800';
+        fb.innerHTML = '✅ Benar! ' + item.exp;
+      } else {
+        playSfx(240, 0.18, 'sawtooth', 0.05);
+        fb.className = 'rounded-2xl p-3.5 text-sm font-bold border-2 bg-red-50 border-red-400 text-red-800';
+        fb.innerHTML = '❌ Belum tepat. ' + item.exp;
+      }
+
+      document.getElementById('quizLiveScore').textContent = 'Skor: ' + qScore;
       document.getElementById('quizNextBtn').classList.remove('hidden');
     }
 
-    function nextQuizQuestion() {
-      playClickSound();
-      if (quizIndex < quizQuestions.length - 1) {
-        quizIndex++;
-        renderQuizQuestion();
+    function nextQuestion() {
+      playSfx(540, 0.06, 'triangle', 0.07);
+      if (qIdx < quizData.length - 1) {
+        qIdx++;
+        renderQuestion();
       } else {
-        showQuizResult();
+        document.getElementById('quizBox').classList.add('hidden');
+        document.getElementById('quizResult').classList.remove('hidden');
+        document.getElementById('resScore').textContent = qScore + '/100';
+        document.getElementById('resEmoji').textContent = qScore >= 80 ? '🏆' : '👍';
+        document.getElementById('resMsg').textContent = qScore === 100
+          ? 'Luar biasa! Kamu sangat memahami makna gotong royong dan persatuan!'
+          : 'Hebat! Terus semangat belajar dan praktikkan gotong royong setiap hari.';
       }
     }
 
-    function showQuizResult() {
-      document.getElementById('quizCard').classList.add('hidden');
-      document.getElementById('quizResultCard').classList.remove('hidden');
-      document.getElementById('resultScore').textContent = `${quizScore}/100`;
-
-      let stars = '⭐⭐⭐';
-      let emoji = '👍';
-      let msg = 'Bagus! Yuk baca ulang materi supaya nilai kamu makin sempurna!';
-      if (quizScore === 100) {
-        stars = '⭐⭐⭐⭐⭐';
-        emoji = '🏆';
-        msg = 'Luar biasa! Kamu benar-benar paham tentang gotong royong dan persatuan!';
-        playSuccessSound();
-      } else if (quizScore >= 80) {
-        stars = '⭐⭐⭐⭐';
-        emoji = '🎉';
-        msg = 'Keren sekali! Sedikit lagi sempurna, terus pertahankan semangat belajarnya!';
-        playSuccessSound();
+    // Inisialisasi awal saat halaman dimuat
+    document.addEventListener('DOMContentLoaded', function () {
+      try {
+        showScreen('screen-home');
+        renderMateri();
+      } catch (err) {
+        console.warn('Init error:', err);
       }
-      document.getElementById('resultStars').textContent = stars;
-      document.getElementById('resultEmoji').textContent = emoji;
-      document.getElementById('resultMessage').textContent = msg;
-    }
-
-    // Initialize Materi on load
-    renderMateri();
+    });
   </script>
 </body>
 </html>
